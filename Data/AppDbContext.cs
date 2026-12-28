@@ -1,0 +1,85 @@
+﻿using Microsoft.EntityFrameworkCore;
+using SmartAssetTrackingEF.Models;
+
+namespace SmartAssetTrackingEF.Data;
+
+public class AppDbContext : DbContext
+{
+    public DbSet<Office> Offices => Set<Office>();
+    public DbSet<Employee> Employees => Set<Employee>();
+    public DbSet<Asset> Assets => Set<Asset>();
+    public DbSet<Laptop> Laptops => Set<Laptop>();
+    public DbSet<DesktopComputer> DesktopComputers => Set<DesktopComputer>();
+    public DbSet<MobilePhone> MobilePhones => Set<MobilePhone>();
+    public DbSet<Tablet> Tablets => Set<Tablet>();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        if (!optionsBuilder.IsConfigured)
+        {
+            optionsBuilder.UseSqlServer(
+                "Server=USERORG-O08F0UP;Database=SmartAssetTrackingDB;Trusted_Connection=True;TrustServerCertificate=True;");
+        }
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Office>()
+            .Property(o => o.ExchangeRateToUsd)
+            .HasPrecision(18, 4);
+
+        modelBuilder.Entity<Asset>()
+            .Property(a => a.PriceUSD)
+            .HasPrecision(18, 2);
+
+        // Configure 1:N relationship: Office -> Employees
+        modelBuilder.Entity<Employee>()
+            .HasOne(e => e.Office)
+            .WithMany(o => o.Employees)
+            .HasForeignKey(e => e.OfficeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Configure 1:N relationship: Employee -> Assets
+        modelBuilder.Entity<Asset>()
+            .HasOne(a => a.Employee)
+            .WithMany(e => e.AssignedAssets)
+            .HasForeignKey(a => a.EmployeeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // 1. Seed Offices
+        modelBuilder.Entity<Office>().HasData(
+            new Office { Id = 1, Name = "Stockholm Office", Country = "Sweden", Currency = "SEK", CurrencySymbol = "kr", ExchangeRateToUsd = 10.50m },
+            new Office { Id = 2, Name = "New York Office", Country = "USA", Currency = "USD", CurrencySymbol = "$", ExchangeRateToUsd = 1.00m },
+            new Office { Id = 3, Name = "Berlin Office", Country = "Germany", Currency = "EUR", CurrencySymbol = "€", ExchangeRateToUsd = 0.92m },
+            new Office { Id = 4, Name = "Istanbul Office", Country = "Turkey", Currency = "TRY", CurrencySymbol = "₺", ExchangeRateToUsd = 35.00m }
+        );
+
+        // 2. Seed Employees
+        modelBuilder.Entity<Employee>().HasData(
+            new Employee { Id = 1, FullName = "Anna Lindqvist", Department = "Engineering", Email = "anna.l@company.com", OfficeId = 1 },
+            new Employee { Id = 2, FullName = "Sofia Berg", Department = "Design", Email = "sofia.b@company.com", OfficeId = 1 },
+            new Employee { Id = 3, FullName = "Michael Brown", Department = "Finance", Email = "michael.b@company.com", OfficeId = 2 },
+            new Employee { Id = 4, FullName = "Erik Svensson", Department = "IT Support", Email = "erik.s@company.com", OfficeId = 3 },
+            new Employee { Id = 5, FullName = "Mehmet Yilmaz", Department = "Sales", Email = "mehmet.y@company.com", OfficeId = 4 }
+        );
+
+        // 3. Seed Assets assigned to Employees
+        modelBuilder.Entity<Laptop>().HasData(
+            new Laptop { Id = 1, Brand = "Apple", Model = "MacBook Pro 16", PurchaseDate = new DateTime(2024, 2, 10), PriceUSD = 2200m, SerialNumber = "SN-MBP-1001", WarrantyExpirationDate = new DateTime(2027, 2, 10), EmployeeId = 1 },
+            new Laptop { Id = 2, Brand = "Lenovo", Model = "ThinkPad X1 Carbon", PurchaseDate = new DateTime(2024, 5, 15), PriceUSD = 1850m, SerialNumber = "SN-TPX-1002", WarrantyExpirationDate = new DateTime(2027, 5, 15), EmployeeId = 4 }
+        );
+
+        modelBuilder.Entity<DesktopComputer>().HasData(
+            new DesktopComputer { Id = 3, Brand = "Dell", Model = "OptiPlex 7010", PurchaseDate = new DateTime(2025, 6, 1), PriceUSD = 1300m, SerialNumber = "SN-DEL-2001", WarrantyExpirationDate = new DateTime(2028, 6, 1), EmployeeId = 3 }
+        );
+
+        modelBuilder.Entity<MobilePhone>().HasData(
+            new MobilePhone { Id = 4, Brand = "Samsung", Model = "Galaxy S24", PurchaseDate = new DateTime(2024, 1, 20), PriceUSD = 950m, SerialNumber = "SN-SAM-3001", WarrantyExpirationDate = new DateTime(2026, 1, 20), EmployeeId = 5 },
+            new MobilePhone { Id = 5, Brand = "Apple", Model = "iPhone 15 Pro", PurchaseDate = new DateTime(2025, 9, 10), PriceUSD = 1199m, SerialNumber = "SN-IPH-3002", WarrantyExpirationDate = new DateTime(2027, 9, 10), EmployeeId = 2 }
+        );
+
+        modelBuilder.Entity<Tablet>().HasData(
+            new Tablet { Id = 6, Brand = "Apple", Model = "iPad Air M2", PurchaseDate = new DateTime(2025, 11, 5), PriceUSD = 799m, SerialNumber = "SN-IPD-4001", WarrantyExpirationDate = new DateTime(2027, 11, 5), EmployeeId = 1 }
+        );
+    }
+}

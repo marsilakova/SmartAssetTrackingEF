@@ -1,0 +1,7 @@
+﻿Id,Category,Type,Brand,Model,SerialNumber,Employee,Office,Country,PurchaseDate,WarrantyExpiration,PriceUSD,LocalPrice,Currency,Status
+1,Computers,Laptop,"Apple","MacBook Pro 16",SN-MBP-1001,"Anna Lindqvist","Stockholm Office",Sweden,2024-02-10,2027-02-10,2200.00,23100.00,SEK,YELLOW (<3m)
+2,Computers,Laptop,"Lenovo","ThinkPad X1 Carbon",SN-TPX-1002,"Erik Svensson","Berlin Office",Germany,2024-05-15,2027-05-15,1850.00,1702.00,EUR,RED (<6m)
+3,Computers,Desktop,"Dell","OptiPlex 7010",SN-DEL-2001,"Michael Brown","New York Office",USA,2025-06-01,2028-06-01,1300.00,1300.00,USD,NORMAL
+4,Mobile Devices,Mobile Phone,"Samsung","Galaxy S24",SN-SAM-3001,"Mehmet Yilmaz","Istanbul Office",Turkey,2024-01-20,2026-01-20,950.00,33250.00,TRY,YELLOW (<3m)
+5,Mobile Devices,Mobile Phone,"Apple","iPhone 15 Pro",SN-IPH-3002,"Sofia Berg","Stockholm Office",Sweden,2025-09-10,2027-09-10,1199.00,12589.50,SEK,NORMAL
+6,Mobile Devices,Tablet,"Apple","iPad Air M2",SN-IPD-4001,"Anna Lindqvist","Stockholm Office",Sweden,2025-11-05,2027-11-05,799.00,8389.50,SEK,NORMAL
