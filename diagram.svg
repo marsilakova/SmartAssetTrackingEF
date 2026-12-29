@@ -1,168 +1,212 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 715" width="1120" height="715" font-family="Segoe UI, Arial, sans-serif">
-	<defs>
-		<filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
-			<feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
-		</filter>
-		<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-			<path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
-		</marker>
-		<marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-			<path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
-		</marker>
-		<marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-			<path d="M 0 1 L 10 5 L 0 9 z" fill="#9333ea"/>
-		</marker>
-	</defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 715" width="1120" height="715" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9333ea"/>
+    </marker>
+  </defs>
 
-	<!-- Background -->
-	<rect width="1120" height="715" rx="14" fill="#f8fafc"/>
-	<text x="560" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">
-		SmartAssetTrackingDB — Complete ER Diagram (1:N, 1:1, N:M &amp; TPH)
-	</text>
-	<text x="560" y="64" text-anchor="middle" font-size="13" fill="#475569">
-		Entity Framework Core • SQL Server • 3NF Normalization • One-to-One Badge • Many-to-Many Software Licenses
-	</text>
+  <rect width="1120" height="715" rx="14" fill="#f8fafc"/>
+  <text x="560" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">
+    SmartAssetTrackingDB — Complete ER Diagram (1:N, 1:1, N:M &amp; TPH)
+  </text>
+  <text x="560" y="64" text-anchor="middle" font-size="13" fill="#475569">
+    Entity Framework Core • SQL Server • 3NF Normalization • One-to-One Badge • Many-to-Many Software Licenses
+  </text>
 
-	<!-- TABLE 1: Offices -->
-	<g transform="translate(40, 100)" filter="url(#shadow)">
-		<rect width="290" height="235" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
-		<path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 40 L 0 40 Z" fill="#0284c7"/>
-		<text x="145" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">dbo.Offices</text>
+  <!-- TABLE 1: Offices -->
+  <g transform="translate(40, 100)" filter="url(#shadow)">
+    <rect width="290" height="235" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 40 L 0 40 Z" fill="#0284c7"/>
+    <text x="145" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">dbo.Offices</text>
 
-		<text x="16" y="64" font-size="13" font-weight="bold" fill="#b45309">PK  Id</text>
-		<text x="274" y="64" text-anchor="end" font-size="12" fill="#64748b">int (Identity)</text>
-		<line x1="12" y1="73" x2="278" y2="73" stroke="#e2e8f0"/>
+    <text x="16" y="64" font-size="13" font-weight="bold" fill="#b45309">PK  Id</text>
+    <text x="274" y="64" text-anchor="end" font-size="12" fill="#64748b">int (Identity)</text>
+    <line x1="12" y1="73" x2="278" y2="73" stroke="#e2e8f0"/>
 
-		<text x="16" y="93" font-size="13" fill="#1e293b">Name / Country</text>
-		<text x="274" y="93" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="93" font-size="13" fill="#1e293b">Name / Country</text>
+    <text x="274" y="93" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<text x="16" y="118" font-size="13" fill="#1e293b">Currency / Symbol</text>
-		<text x="274" y="118" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="118" font-size="13" fill="#1e293b">Currency / Symbol</text>
+    <text x="274" y="118" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<text x="16" y="143" font-size="13" fill="#1e293b">ExchangeRateToUsd</text>
-		<text x="274" y="143" text-anchor="end" font-size="12" fill="#64748b">decimal(18,4)</text>
+    <text x="16" y="143" font-size="13" fill="#1e293b">ExchangeRateToUsd</text>
+    <text x="274" y="143" text-anchor="end" font-size="12" fill="#64748b">decimal(18,4)</text>
 
-		<rect x="12" y="198" width="266" height="24" rx="5" fill="#e0f2fe"/>
-		<text x="145" y="214" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">Stockholm, New York, Berlin, Istanbul</text>
-	</g>
+    <rect x="12" y="198" width="266" height="24" rx="5" fill="#e0f2fe"/>
+    <text x="145" y="214" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">Stockholm, New York, Berlin, Istanbul</text>
+  </g>
 
-	<!-- TABLE 2: Employees -->
-	<g transform="translate(415, 100)" filter="url(#shadow)">
-		<rect width="290" height="235" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
-		<path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 40 L 0 40 Z" fill="#0d9488"/>
-		<text x="145" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">dbo.Employees</text>
+  <!-- TABLE 2: Employees -->
+  <g transform="translate(415, 100)" filter="url(#shadow)">
+    <rect width="290" height="235" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 40 L 0 40 Z" fill="#0d9488"/>
+    <text x="145" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">dbo.Employees</text>
 
-		<text x="16" y="64" font-size="13" font-weight="bold" fill="#b45309">PK  Id</text>
-		<text x="274" y="64" text-anchor="end" font-size="12" fill="#64748b">int (Identity)</text>
-		<line x1="12" y1="73" x2="278" y2="73" stroke="#e2e8f0"/>
+    <text x="16" y="64" font-size="13" font-weight="bold" fill="#b45309">PK  Id</text>
+    <text x="274" y="64" text-anchor="end" font-size="12" fill="#64748b">int (Identity)</text>
+    <line x1="12" y1="73" x2="278" y2="73" stroke="#e2e8f0"/>
 
-		<text x="16" y="93" font-size="13" fill="#1e293b">FullName</text>
-		<text x="274" y="93" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="93" font-size="13" fill="#1e293b">FullName</text>
+    <text x="274" y="93" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<text x="16" y="118" font-size="13" fill="#1e293b">Department</text>
-		<text x="274" y="118" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="118" font-size="13" fill="#1e293b">Department</text>
+    <text x="274" y="118" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<text x="16" y="143" font-size="13" fill="#1e293b">Email</text>
-		<text x="274" y="143" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="143" font-size="13" fill="#1e293b">Email</text>
+    <text x="274" y="143" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<line x1="12" y1="156" x2="278" y2="156" stroke="#e2e8f0"/>
-		<text x="16" y="176" font-size="13" font-weight="bold" fill="#0284c7">FK  OfficeId</text>
-		<text x="274" y="176" text-anchor="end" font-size="12" fill="#64748b">int (Not Null)</text>
+    <line x1="12" y1="156" x2="278" y2="156" stroke="#e2e8f0"/>
+    <text x="16" y="176" font-size="13" font-weight="bold" fill="#0284c7">FK  OfficeId</text>
+    <text x="274" y="176" text-anchor="end" font-size="12" fill="#64748b">int (Not Null)</text>
 
-		<rect x="12" y="198" width="266" height="24" rx="5" fill="#ccfbf1"/>
-		<text x="145" y="214" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">1:N Assets &amp; 1:1 Security Badge</text>
-	</g>
+    <rect x="12" y="198" width="266" height="24" rx="5" fill="#ccfbf1"/>
+    <text x="145" y="214" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">1:N Assets &amp; 1:1 Security Badge</text>
+  </g>
 
-	<!-- TABLE 4 (1:1): AccessBadges -->
-	<g transform="translate(40, 415)" filter="url(#shadow)">
-		<rect width="290" height="195" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-		<path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 40 L 0 40 Z" fill="#d97706"/>
-		<text x="145" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">dbo.AccessBadges (1:1)</text>
+  <!-- TABLE 4 (1:1): AccessBadges -->
+  <g transform="translate(40, 415)" filter="url(#shadow)">
+    <rect width="290" height="195" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 40 L 0 40 Z" fill="#d97706"/>
+    <text x="145" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">dbo.AccessBadges (1:1)</text>
 
-		<text x="16" y="64" font-size="13" font-weight="bold" fill="#b45309">PK  Id</text>
-		<text x="274" y="64" text-anchor="end" font-size="12" fill="#64748b">int (Identity)</text>
-		<line x1="12" y1="73" x2="278" y2="73" stroke="#e2e8f0"/>
+    <text x="16" y="64" font-size="13" font-weight="bold" fill="#b45309">PK  Id</text>
+    <text x="274" y="64" text-anchor="end" font-size="12" fill="#64748b">int (Identity)</text>
+    <line x1="12" y1="73" x2="278" y2="73" stroke="#e2e8f0"/>
 
-		<text x="16" y="93" font-size="13" fill="#1e293b">BadgeNumber</text>
-		<text x="274" y="93" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="93" font-size="13" fill="#1e293b">BadgeNumber</text>
+    <text x="274" y="93" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<text x="16" y="117" font-size="13" fill="#1e293b">AccessZone</text>
-		<text x="274" y="117" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="117" font-size="13" fill="#1e293b">AccessZone</text>
+    <text x="274" y="117" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<text x="16" y="141" font-size="13" fill="#1e293b">IssuedDate / IsActive</text>
-		<text x="274" y="141" text-anchor="end" font-size="12" fill="#64748b">datetime2 / bit</text>
+    <text x="16" y="141" font-size="13" fill="#1e293b">IssuedDate / IsActive</text>
+    <text x="274" y="141" text-anchor="end" font-size="12" fill="#64748b">datetime2 / bit</text>
 
-		<line x1="12" y1="153" x2="278" y2="153" stroke="#e2e8f0"/>
-		<text x="16" y="175" font-size="13" font-weight="bold" fill="#d97706">FK, UQ  EmployeeId</text>
-		<text x="274" y="175" text-anchor="end" font-size="12" fill="#64748b">int (Unique Index)</text>
-	</g>
+    <line x1="12" y1="153" x2="278" y2="153" stroke="#e2e8f0"/>
+    <text x="16" y="175" font-size="13" font-weight="bold" fill="#d97706">FK, UQ  EmployeeId</text>
+    <text x="274" y="175" text-anchor="end" font-size="12" fill="#64748b">int (Unique Index)</text>
+  </g>
 
-	<!-- TABLE 5 (Join Table N:M): AssetSoftwareLicenses -->
-	<g transform="translate(415, 415)" filter="url(#shadow)">
-		<rect width="290" height="115" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="2"/>
-		<path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 36 L 0 36 Z" fill="#9333ea"/>
-		<text x="145" y="23" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">dbo.AssetSoftwareLicenses (N:M)</text>
+  <!-- TABLE 5 (Join Table N:M): AssetSoftwareLicenses -->
+  <g transform="translate(415, 415)" filter="url(#shadow)">
+    <rect width="290" height="115" rx="10" fill="#ffffff" stroke="#9333ea" stroke-width="2"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 36 L 0 36 Z" fill="#9333ea"/>
+    <text x="145" y="23" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">dbo.AssetSoftwareLicenses (N:M)</text>
 
-		<text x="16" y="62" font-size="13" font-weight="bold" fill="#4f46e5">PK, FK  AssetId</text>
-		<text x="274" y="62" text-anchor="end" font-size="12" fill="#64748b">int (Not Null)</text>
-		<line x1="12" y1="73" x2="278" y2="73" stroke="#e2e8f0"/>
+    <text x="16" y="62" font-size="13" font-weight="bold" fill="#4f46e5">PK, FK  AssetId</text>
+    <text x="274" y="62" text-anchor="end" font-size="12" fill="#64748b">int (Not Null)</text>
+    <line x1="12" y1="73" x2="278" y2="73" stroke="#e2e8f0"/>
 
-		<text x="16" y="96" font-size="13" font-weight="bold" fill="#9333ea">PK, FK  SoftwareLicenseId</text>
-		<text x="274" y="96" text-anchor="end" font-size="12" fill="#64748b">int (Not Null)</text>
-	</g>
+    <text x="16" y="96" font-size="13" font-weight="bold" fill="#9333ea">PK, FK  SoftwareLicenseId</text>
+    <text x="274" y="96" text-anchor="end" font-size="12" fill="#64748b">int (Not Null)</text>
+  </g>
 
-	<!-- TABLE 6 (N:M): SoftwareLicenses -->
-	<g transform="translate(415, 550)" filter="url(#shadow)">
-		<rect width="290" height="105" rx="10" fill="#ffffff" stroke="#7e22ce" stroke-width="2"/>
-		<path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 34 L 0 34 Z" fill="#7e22ce"/>
-		<text x="145" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">dbo.SoftwareLicenses</text>
+  <!-- TABLE 6 (N:M): SoftwareLicenses -->
+  <g transform="translate(415, 550)" filter="url(#shadow)">
+    <rect width="290" height="105" rx="10" fill="#ffffff" stroke="#7e22ce" stroke-width="2"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 34 L 0 34 Z" fill="#7e22ce"/>
+    <text x="145" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">dbo.SoftwareLicenses</text>
 
-		<text x="16" y="56" font-size="13" font-weight="bold" fill="#b45309">PK  Id</text>
-		<text x="274" y="56" text-anchor="end" font-size="12" fill="#64748b">int (Identity)</text>
+    <text x="16" y="56" font-size="13" font-weight="bold" fill="#b45309">PK  Id</text>
+    <text x="274" y="56" text-anchor="end" font-size="12" fill="#64748b">int (Identity)</text>
 
-		<text x="16" y="77" font-size="13" fill="#1e293b">Name / Vendor</text>
-		<text x="274" y="77" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="77" font-size="13" fill="#1e293b">Name / Vendor</text>
+    <text x="274" y="77" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<text x="16" y="97" font-size="13" fill="#1e293b">AnnualCostUsd</text>
-		<text x="274" y="97" text-anchor="end" font-size="12" fill="#64748b">decimal(18,2)</text>
-	</g>
+    <text x="16" y="97" font-size="13" fill="#1e293b">AnnualCostUsd</text>
+    <text x="274" y="97" text-anchor="end" font-size="12" fill="#64748b">decimal(18,2)</text>
+  </g>
 
-	<!-- TABLE 3: Assets (TPH + Maintenance) -->
-	<g transform="translate(790, 92)" filter="url(#shadow)">
-		<rect width="290" height="402" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
-		<path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 42 L 0 42 Z" fill="#4f46e5"/>
-		<text x="145" y="27" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">dbo.Assets (TPH)</text>
+  <!-- TABLE 3: Assets (TPH + Maintenance) -->
+  <g transform="translate(790, 92)" filter="url(#shadow)">
+    <rect width="290" height="402" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 42 L 0 42 Z" fill="#4f46e5"/>
+    <text x="145" y="27" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">dbo.Assets (TPH)</text>
 
-		<text x="16" y="66" font-size="13" font-weight="bold" fill="#b45309">PK  Id</text>
-		<text x="274" y="66" text-anchor="end" font-size="12" fill="#64748b">int (Identity)</text>
-		<line x1="12" y1="75" x2="278" y2="75" stroke="#e2e8f0"/>
+    <text x="16" y="66" font-size="13" font-weight="bold" fill="#b45309">PK  Id</text>
+    <text x="274" y="66" text-anchor="end" font-size="12" fill="#64748b">int (Identity)</text>
+    <line x1="12" y1="75" x2="278" y2="75" stroke="#e2e8f0"/>
 
-		<text x="16" y="94" font-size="13" font-weight="bold" fill="#4f46e5">Discriminator</text>
-		<text x="274" y="94" text-anchor="end" font-size="12" fill="#64748b">nvarchar(21)</text>
+    <text x="16" y="94" font-size="13" font-weight="bold" fill="#4f46e5">Discriminator</text>
+    <text x="274" y="94" text-anchor="end" font-size="12" fill="#64748b">nvarchar(21)</text>
 
-		<text x="16" y="118" font-size="13" fill="#1e293b">Brand</text>
-		<text x="274" y="118" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="118" font-size="13" fill="#1e293b">Brand</text>
+    <text x="274" y="118" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<text x="16" y="142" font-size="13" fill="#1e293b">Model</text>
-		<text x="274" y="142" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="142" font-size="13" fill="#1e293b">Model</text>
+    <text x="274" y="142" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<text x="16" y="166" font-size="13" fill="#1e293b">PurchaseDate</text>
-		<text x="274" y="166" text-anchor="end" font-size="12" fill="#64748b">datetime2</text>
+    <text x="16" y="166" font-size="13" fill="#1e293b">PurchaseDate</text>
+    <text x="274" y="166" text-anchor="end" font-size="12" fill="#64748b">datetime2</text>
 
-		<text x="16" y="190" font-size="13" fill="#1e293b">PriceUSD</text>
-		<text x="274" y="190" text-anchor="end" font-size="12" fill="#64748b">decimal(18,2)</text>
+    <text x="16" y="190" font-size="13" fill="#1e293b">PriceUSD</text>
+    <text x="274" y="190" text-anchor="end" font-size="12" fill="#64748b">decimal(18,2)</text>
 
-		<text x="16" y="214" font-size="13" fill="#1e293b">SerialNumber</text>
-		<text x="274" y="214" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
+    <text x="16" y="214" font-size="13" fill="#1e293b">SerialNumber</text>
+    <text x="274" y="214" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max)</text>
 
-		<text x="16" y="238" font-size="13" fill="#1e293b">WarrantyExpirationDate</text>
-		<text x="274" y="238" text-anchor="end" font-size="12" fill="#64748b">datetime2</text>
+    <text x="16" y="238" font-size="13" fill="#1e293b">WarrantyExpirationDate</text>
+    <text x="274" y="238" text-anchor="end" font-size="12" fill="#64748b">datetime2</text>
 
-		<text x="16" y="262" font-size="13" fill="#0f766e">LastMaintenanceDate</text>
-		<text x="274" y="262" text-anchor="end" font-size="12" fill="#64748b">datetime2 (Null)</text>
+    <text x="16" y="262" font-size="13" fill="#0f766e">LastMaintenanceDate</text>
+    <text x="274" y="262" text-anchor="end" font-size="12" fill="#64748b">datetime2 (Null)</text>
 
-		<text x="16" y="286" font-size="13" fill="#0f766e">NextMaintenanceDate</text>
-		<text x="274" y="286" text-anchor="end" font-size="12" fill="#64748b">datetime2 (Null)</text>
+    <text x="16" y="286" font-size="13" fill="#0f766e">NextMaintenanceDate</text>
+    <text x="274" y="286" text-anchor="end" font-size="12" fill="#64748b">datetime2 (Null)</text>
 
-		<text x="16" y="310" font-size="13" fill="#0f766e">MaintenanceNotes</text>
-	
+    <text x="16" y="310" font-size="13" fill="#0f766e">MaintenanceNotes</text>
+    <text x="274" y="310" text-anchor="end" font-size="12" fill="#64748b">nvarchar(max) (Null)</text>
+
+    <line x1="12" y1="322" x2="278" y2="322" stroke="#e2e8f0"/>
+    <text x="16" y="342" font-size="13" font-weight="bold" fill="#0d9488">FK  EmployeeId</text>
+    <text x="274" y="342" text-anchor="end" font-size="12" fill="#64748b">int (Not Null)</text>
+
+    <rect x="12" y="358" width="266" height="34" rx="5" fill="#eef2ff"/>
+    <text x="145" y="373" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">Subclasses: Laptop, DesktopComputer,</text>
+    <text x="145" y="386" text-anchor="middle" font-size="11" font-weight="600" fill="#3730a3">MobilePhone, Tablet</text>
+  </g>
+
+  <!-- RELATIONSHIP 1: Offices (1) -> Employees (N) -->
+  <path d="M 330 175 L 415 175" stroke="#0284c7" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="342" y="166" font-size="13" font-weight="bold" fill="#0284c7">1</text>
+  <text x="394" y="166" font-size="13" font-weight="bold" fill="#0284c7">N</text>
+  <text x="372" y="195" text-anchor="middle" font-size="11" fill="#475569">employs</text>
+
+  <!-- RELATIONSHIP 2: Employees (1) -> Assets (N) -->
+  <path d="M 705 175 L 748 175 L 748 432 L 790 432" stroke="#0d9488" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="716" y="166" font-size="13" font-weight="bold" fill="#0d9488">1</text>
+  <text x="772" y="424" font-size="13" font-weight="bold" fill="#0d9488">N</text>
+  <text x="748" y="305" text-anchor="middle" font-size="11" fill="#475569" transform="rotate(-90 748 305)">assigned to</text>
+
+  <!-- RELATIONSHIP 3 (1:1): Employees (1) <-> AccessBadges (1) -->
+  <path d="M 520 335 L 520 375 L 185 375 L 185 415" stroke="#d97706" stroke-width="2.5" fill="none" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+  <text x="506" y="352" font-size="13" font-weight="bold" fill="#d97706">1</text>
+  <text x="171" y="405" font-size="13" font-weight="bold" fill="#d97706">1</text>
+  <text x="350" y="368" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">has 1 security badge (1:1)</text>
+
+  <!-- RELATIONSHIP 4 (N:M): Assets <-> AssetSoftwareLicenses <-> SoftwareLicenses -->
+  <path d="M 790 475 L 705 475" stroke="#9333ea" stroke-width="2.5" fill="none" marker-end="url(#arrowPurple)"/>
+  <text x="774" y="467" font-size="13" font-weight="bold" fill="#9333ea">1</text>
+  <text x="718" y="467" font-size="13" font-weight="bold" fill="#9333ea">N</text>
+
+  <path d="M 560 550 L 560 530" stroke="#9333ea" stroke-width="2.5" fill="none" marker-end="url(#arrowPurple)"/>
+  <text x="572" y="547" font-size="12" font-weight="bold" fill="#9333ea">1</text>
+  <text x="572" y="538" font-size="12" font-weight="bold" fill="#9333ea">N</text>
+
+  <!-- Bottom Legend -->
+  <rect x="40" y="668" width="1040" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="60" y="691" font-size="12" font-weight="bold" fill="#0f172a">EF Core Relationships Covered:</text>
+  <text x="275" y="691" font-size="12" fill="#0284c7" font-weight="bold">1:N (Offices→Employees→Assets)</text>
+  <text x="515" y="691" font-size="12" fill="#d97706" font-weight="bold">1:1 (Employee↔AccessBadge)</text>
+  <text x="735" y="691" font-size="12" fill="#9333ea" font-weight="bold">N:M (Asset↔SoftwareLicense)</text>
+  <text x="955" y="691" font-size="12" fill="#4f46e5" font-weight="bold">TPH Inheritance</text>
+</svg>
