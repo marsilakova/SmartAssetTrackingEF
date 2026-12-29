@@ -76,7 +76,7 @@ SmartAssetTrackingEF/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone [https://github.com](https://github.com/marsilakova/SmartAssetTrackingEF)
    ```
 2. **Open the solution** in Visual Studio 2022/2026 (.NET 10).
 3. **Update the connection string** in `Data/AppDbContext.cs` if your local SQL Server instance name differs from `USERORG-O08F0UP`.
