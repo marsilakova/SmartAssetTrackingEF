@@ -8,6 +8,8 @@ public class AppDbContext : DbContext
     public DbSet<Office> Offices => Set<Office>();
     public DbSet<Employee> Employees => Set<Employee>();
     public DbSet<AccessBadge> AccessBadges => Set<AccessBadge>();
+    public DbSet<SoftwareLicense> SoftwareLicenses => Set<SoftwareLicense>();
+
     public DbSet<Asset> Assets => Set<Asset>();
     public DbSet<Laptop> Laptops => Set<Laptop>();
     public DbSet<DesktopComputer> DesktopComputers => Set<DesktopComputer>();
@@ -194,5 +196,38 @@ public class AppDbContext : DbContext
         //modelBuilder.Entity<Tablet>().HasData(
         //    new Tablet { Id = 6, Brand = "Apple", Model = "iPad Air M2", PurchaseDate = new DateTime(2025, 11, 5), PriceUSD = 799m, SerialNumber = "SN-IPD-4001", WarrantyExpirationDate = new DateTime(2027, 11, 5), EmployeeId = 1 }
         //);
+        // Configure Many-to-Many (N:M) relationship: Asset <-> SoftwareLicense
+        modelBuilder.Entity<Asset>()
+            .HasMany(a => a.SoftwareLicenses)
+            .WithMany(s => s.Assets)
+            .UsingEntity<Dictionary<string, object>>(
+                "AssetSoftwareLicenses",
+                j => j.HasOne<SoftwareLicense>().WithMany().HasForeignKey("SoftwareLicenseId"),
+                j => j.HasOne<Asset>().WithMany().HasForeignKey("AssetId"),
+                j =>
+                {
+                    j.HasKey("AssetId", "SoftwareLicenseId");
+                    j.HasData(
+                        new { AssetId = 1, SoftwareLicenseId = 1 }, // MacBook Pro -> Microsoft 365
+                        new { AssetId = 1, SoftwareLicenseId = 2 }, // MacBook Pro -> JetBrains Rider
+                        new { AssetId = 1, SoftwareLicenseId = 3 }, // MacBook Pro -> Adobe Creative Cloud
+                        new { AssetId = 2, SoftwareLicenseId = 1 }, // ThinkPad X1 -> Microsoft 365
+                        new { AssetId = 2, SoftwareLicenseId = 2 }, // ThinkPad X1 -> JetBrains Rider
+                        new { AssetId = 3, SoftwareLicenseId = 1 }, // Dell OptiPlex -> Microsoft 365
+                        new { AssetId = 4, SoftwareLicenseId = 1 }, // Galaxy S24 -> Microsoft 365
+                        new { AssetId = 5, SoftwareLicenseId = 1 }, // iPhone 15 Pro -> Microsoft 365
+                        new { AssetId = 6, SoftwareLicenseId = 3 }  // iPad Air -> Adobe Creative Cloud
+                    );
+                });
+
+        // Seed Software Licenses (N:M)
+        modelBuilder.Entity<SoftwareLicense>().HasData(
+            new SoftwareLicense { Id = 1, Name = "Microsoft 365 Business", Vendor = "Microsoft", AnnualCostUsd = 150m },
+            new SoftwareLicense { Id = 2, Name = "JetBrains All Products", Vendor = "JetBrains", AnnualCostUsd = 289m },
+            new SoftwareLicense { Id = 3, Name = "Adobe Creative Cloud", Vendor = "Adobe", AnnualCostUsd = 599m }
+        );
+
     }
+
+
 }

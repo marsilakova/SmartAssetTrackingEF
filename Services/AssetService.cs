@@ -97,6 +97,7 @@ public class AssetService
         var assets = await _context.Assets
             .Include(a => a.Employee)
                 .ThenInclude(e => e!.Office)
+                            .Include(a => a.SoftwareLicenses)
             .ToListAsync();
 
         return assets
@@ -336,4 +337,33 @@ status));
         }
         return fullPath;
     }
+    // Read all software licenses with their installed assets (Many-to-Many N:M)
+    public async Task<List<SoftwareLicense>> GetAllSoftwareLicensesAsync()
+    {
+        return await _context.SoftwareLicenses
+            .Include(s => s.Assets)
+                .ThenInclude(a => a.Employee)
+            .OrderBy(s => s.Id)
+            .ToListAsync();
+    }
+
+    // Assign an existing software license to an asset (Many-to-Many N:M)
+    public async Task<bool> AssignSoftwareToAssetAsync(int assetId, int licenseId)
+    {
+        var asset = await _context.Assets
+            .Include(a => a.SoftwareLicenses)
+            .FirstOrDefaultAsync(a => a.Id == assetId);
+        var license = await _context.SoftwareLicenses.FindAsync(licenseId);
+
+        if (asset is null || license is null)
+            return false;
+
+        if (!asset.SoftwareLicenses.Any(s => s.Id == licenseId))
+        {
+            asset.SoftwareLicenses.Add(license);
+            await _context.SaveChangesAsync();
+        }
+        return true;
+    }
+
 }

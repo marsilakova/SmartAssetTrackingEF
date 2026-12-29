@@ -19,6 +19,9 @@ public abstract class Asset
     // Foreign key to Employees table (Normalized 3NF: Asset -> Employee -> Office)
     public int EmployeeId { get; set; }
     public Employee? Employee { get; set; }
+    // Many-to-Many (N:M) relationship: One asset can have multiple software licenses installed
+    public List<SoftwareLicense> SoftwareLicenses { get; set; } = [];
+
 
     [NotMapped]
     public Office? Office => Employee?.Office;

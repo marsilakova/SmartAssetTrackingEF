@@ -22,6 +22,68 @@ namespace SmartAssetTrackingEF.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("AssetSoftwareLicenses", b =>
+                {
+                    b.Property<int>("AssetId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SoftwareLicenseId")
+                        .HasColumnType("int");
+
+                    b.HasKey("AssetId", "SoftwareLicenseId");
+
+                    b.HasIndex("SoftwareLicenseId");
+
+                    b.ToTable("AssetSoftwareLicenses");
+
+                    b.HasData(
+                        new
+                        {
+                            AssetId = 1,
+                            SoftwareLicenseId = 1
+                        },
+                        new
+                        {
+                            AssetId = 1,
+                            SoftwareLicenseId = 2
+                        },
+                        new
+                        {
+                            AssetId = 1,
+                            SoftwareLicenseId = 3
+                        },
+                        new
+                        {
+                            AssetId = 2,
+                            SoftwareLicenseId = 1
+                        },
+                        new
+                        {
+                            AssetId = 2,
+                            SoftwareLicenseId = 2
+                        },
+                        new
+                        {
+                            AssetId = 3,
+                            SoftwareLicenseId = 1
+                        },
+                        new
+                        {
+                            AssetId = 4,
+                            SoftwareLicenseId = 1
+                        },
+                        new
+                        {
+                            AssetId = 5,
+                            SoftwareLicenseId = 1
+                        },
+                        new
+                        {
+                            AssetId = 6,
+                            SoftwareLicenseId = 3
+                        });
+                });
+
             modelBuilder.Entity("SmartAssetTrackingEF.Models.AccessBadge", b =>
                 {
                     b.Property<int>("Id")
@@ -303,6 +365,53 @@ namespace SmartAssetTrackingEF.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SmartAssetTrackingEF.Models.SoftwareLicense", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AnnualCostUsd")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Vendor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SoftwareLicenses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AnnualCostUsd = 150m,
+                            Name = "Microsoft 365 Business",
+                            Vendor = "Microsoft"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AnnualCostUsd = 289m,
+                            Name = "JetBrains All Products",
+                            Vendor = "JetBrains"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AnnualCostUsd = 599m,
+                            Name = "Adobe Creative Cloud",
+                            Vendor = "Adobe"
+                        });
+                });
+
             modelBuilder.Entity("SmartAssetTrackingEF.Models.DesktopComputer", b =>
                 {
                     b.HasBaseType("SmartAssetTrackingEF.Models.Asset");
@@ -421,6 +530,21 @@ namespace SmartAssetTrackingEF.Migrations
                             SerialNumber = "SN-IPD-4001",
                             WarrantyExpirationDate = new DateTime(2027, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
+                });
+
+            modelBuilder.Entity("AssetSoftwareLicenses", b =>
+                {
+                    b.HasOne("SmartAssetTrackingEF.Models.Asset", null)
+                        .WithMany()
+                        .HasForeignKey("AssetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SmartAssetTrackingEF.Models.SoftwareLicense", null)
+                        .WithMany()
+                        .HasForeignKey("SoftwareLicenseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("SmartAssetTrackingEF.Models.AccessBadge", b =>

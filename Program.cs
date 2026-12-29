@@ -27,7 +27,9 @@ internal static class Program
             PrintMenuOption("5", "Office Reports & Currency Totals (Level 3)");
             PrintMenuOption("6", "Employees & Offices (View / Search / Add)");
             PrintMenuOption("7", "Search & Filter Assets (Level 4)");
-            PrintMenuOption("8", "Maintenance Tracking & Due Soon Alerts (Level 5)");
+            //PrintMenuOption("8", "Maintenance Tracking & Due Soon Alerts (Level 5)");
+            PrintMenuOption("8", "Maintenance & Software Licenses (N:M - Level 5)");
+
             PrintMenuOption("9", "Dashboard & LINQ Statistics (Level 5)");
             PrintMenuOption("10", "Export Report (TXT / CSV / JSON)");
             PrintMenuOption("0", "Exit", ConsoleColor.DarkGray);
@@ -520,13 +522,53 @@ internal static class Program
         }
     }
     // Option 8: Maintenance Tracking (Level 5)
+    //private static async Task HandleMaintenanceMenuAsync(AssetService service)
+    //{
+    //    PrintSectionHeader("MAINTENANCE TRACKING & ALERTS (LEVEL 5)");
+    //    Console.WriteLine("1. View Maintenance Schedule for All Assets");
+    //    Console.WriteLine("2. View Assets Due Soon (Overdue or Within 30 Days)");
+    //    Console.WriteLine("3. Log / Update Maintenance for an Asset");
+    //    Console.WriteLine("4. View Software Licenses & Installed Devices (Many-to-Many)");
+    //    Console.WriteLine("5. Assign Software License to an Asset (Many-to-Many)");
+    //    string choice = ReadLine("Choice (1-3): ").Trim();
+    //    switch (choice)
+    //    {
+    //        case "1":
+    //            DisplayMaintenanceTable(await service.GetAllAssetsSortedAsync(), "ALL ASSETS MAINTENANCE SCHEDULE");
+    //            break;
+    //        case "2":
+    //            DisplayMaintenanceTable(await service.GetMaintenanceDueSoonAsync(), "ASSETS WITH MAINTENANCE DUE SOON");
+    //            break;
+    //        case "3":
+    //            var assets = await service.GetAllAssetsSortedAsync();
+    //            DisplayMaintenanceTable(assets, "SELECT ASSET TO LOG MAINTENANCE");
+    //            int assetId = ReadInt("Enter Asset ID: ");
+    //            if (!assets.Any(a => a.Id == assetId))
+    //            {
+    //                PrintError("Asset ID not found.");
+    //                return;
+    //            }
+    //            DateTime lastDate = ReadDate("Enter Last Maintenance Date (yyyy-MM-dd): ");
+    //            DateTime nextDate = ReadDate("Enter Next Maintenance Date (yyyy-MM-dd): ");
+    //            string notes = ReadRequired("Enter Maintenance Notes: ");
+    //            await service.UpdateMaintenanceAsync(assetId, lastDate, nextDate, notes);
+    //            PrintSuccess("Maintenance record updated!");
+    //            break;
+    //        default:
+    //            PrintError("Invalid option.");
+    //            break;
+    //    }
+    //}
     private static async Task HandleMaintenanceMenuAsync(AssetService service)
     {
-        PrintSectionHeader("MAINTENANCE TRACKING & ALERTS (LEVEL 5)");
+        PrintSectionHeader("MAINTENANCE & SOFTWARE LICENSES (N:M)");
         Console.WriteLine("1. View Maintenance Schedule for All Assets");
         Console.WriteLine("2. View Assets Due Soon (Overdue or Within 30 Days)");
         Console.WriteLine("3. Log / Update Maintenance for an Asset");
-        string choice = ReadLine("Choice (1-3): ").Trim();
+        Console.WriteLine("4. View Software Licenses & Installed Devices (Many-to-Many)");
+        Console.WriteLine("5. Assign Software License to an Asset (Many-to-Many)");
+        string choice = ReadLine("Choice (1-5): ").Trim();
+
         switch (choice)
         {
             case "1":
@@ -547,14 +589,45 @@ internal static class Program
                 DateTime lastDate = ReadDate("Enter Last Maintenance Date (yyyy-MM-dd): ");
                 DateTime nextDate = ReadDate("Enter Next Maintenance Date (yyyy-MM-dd): ");
                 string notes = ReadRequired("Enter Maintenance Notes: ");
+
                 await service.UpdateMaintenanceAsync(assetId, lastDate, nextDate, notes);
                 PrintSuccess("Maintenance record updated!");
+                break;
+            case "4":
+                var licenses = await service.GetAllSoftwareLicensesAsync();
+                PrintSectionHeader($"SOFTWARE LICENSES & INSTALLED DEVICES ({licenses.Count} licenses)");
+                foreach (var lic in licenses)
+                {
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine($"\n■ [{lic.Id}] {lic.Name} ({lic.Vendor}) — ${lic.AnnualCostUsd:N2}/yr | Installed on {lic.Assets.Count} devices:");
+                    Console.ResetColor();
+                    foreach (var a in lic.Assets)
+                    {
+                        Console.WriteLine($"    • Asset #{a.Id}: {a.Brand} {a.Model} (Owner: {a.Employee?.FullName ?? "Unassigned"})");
+                    }
+                }
+                break;
+            case "5":
+                var allAssets = await service.GetAllAssetsSortedAsync();
+                DisplayAssetsTable(allAssets, "SELECT ASSET");
+                int targetAssetId = ReadInt("Enter Asset ID: ");
+                var allLicenses = await service.GetAllSoftwareLicensesAsync();
+                foreach (var lic in allLicenses)
+                {
+                    Console.WriteLine($"  ID: {lic.Id} | {lic.Name} ({lic.Vendor})");
+                }
+                int targetLicId = ReadInt("Enter Software License ID to assign: ");
+                if (await service.AssignSoftwareToAssetAsync(targetAssetId, targetLicId))
+                    PrintSuccess("Software license assigned to asset (Many-to-Many)!");
+                else
+                    PrintError("Invalid Asset ID or License ID.");
                 break;
             default:
                 PrintError("Invalid option.");
                 break;
         }
     }
+
     private static void DisplayMaintenanceTable(List<Asset> assets, string title)
     {
         PrintSectionHeader($"{title} ({assets.Count} items)");
