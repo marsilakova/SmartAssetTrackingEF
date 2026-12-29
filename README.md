@@ -12,6 +12,7 @@ The database (`SmartAssetTrackingDB`) follows **Third Normal Form (3NF)** to eli
 - **`Offices` (1) → `Employees` (N):** Each corporate office defines its country, currency code, symbol, and exchange rate relative to USD.
 - **`Employees` (1) → `Assets` (N):** Assets are assigned to employees, automatically inheriting the employee's office and local currency conversion.
 - **Table-Per-Hierarchy (TPH) Inheritance:** `Laptop`, `DesktopComputer`, `MobilePhone`, and `Tablet` inherit from the abstract `Asset` base class and are persisted in `dbo.Assets` with an automatic `Discriminator` column.
+- **`Employees` (1) ↔ `AccessBadges` (1):** Strict One-to-One relationship enforced via a unique foreign key (`EmployeeId`), storing each employee's personal security badge number (`BadgeNumber`), access zone, and status.
 
 ![Entity Relationship Diagram](diagram.svg)
 
@@ -63,6 +64,8 @@ SmartAssetTrackingEF/
 │   ├── MobilePhone.cs           # Mobile Device subclass
 │   ├── Office.cs                # Office entity with currency & exchange rate
 │   └── Tablet.cs                # Mobile Device subclass
+│   ├── AccessBadge.cs           # Security badge entity (1:1 with Employee)
+
 ├── Services/
 │   └── AssetService.cs          # Business logic, async EF queries, LINQ stats & exports
 ├── Program.cs                   # Color-coded interactive 10-option console UI

@@ -22,6 +22,86 @@ namespace SmartAssetTrackingEF.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("SmartAssetTrackingEF.Models.AccessBadge", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccessZone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("BadgeNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("IssuedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmployeeId")
+                        .IsUnique();
+
+                    b.ToTable("AccessBadges");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AccessZone = "Server Room & R&D",
+                            BadgeNumber = "SEC-1001",
+                            EmployeeId = 1,
+                            IsActive = true,
+                            IssuedDate = new DateTime(2024, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AccessZone = "Design Studio",
+                            BadgeNumber = "SEC-1002",
+                            EmployeeId = 2,
+                            IsActive = true,
+                            IssuedDate = new DateTime(2024, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            AccessZone = "Executive & Finance",
+                            BadgeNumber = "SEC-2001",
+                            EmployeeId = 3,
+                            IsActive = true,
+                            IssuedDate = new DateTime(2023, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            AccessZone = "All Floors (IT Admin)",
+                            BadgeNumber = "SEC-3001",
+                            EmployeeId = 4,
+                            IsActive = true,
+                            IssuedDate = new DateTime(2024, 2, 20, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            AccessZone = "Sales Floor",
+                            BadgeNumber = "SEC-4001",
+                            EmployeeId = 5,
+                            IsActive = true,
+                            IssuedDate = new DateTime(2024, 4, 5, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
+                });
+
             modelBuilder.Entity("SmartAssetTrackingEF.Models.Asset", b =>
                 {
                     b.Property<int>("Id")
@@ -343,6 +423,17 @@ namespace SmartAssetTrackingEF.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SmartAssetTrackingEF.Models.AccessBadge", b =>
+                {
+                    b.HasOne("SmartAssetTrackingEF.Models.Employee", "Employee")
+                        .WithOne("AccessBadge")
+                        .HasForeignKey("SmartAssetTrackingEF.Models.AccessBadge", "EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
+                });
+
             modelBuilder.Entity("SmartAssetTrackingEF.Models.Asset", b =>
                 {
                     b.HasOne("SmartAssetTrackingEF.Models.Employee", "Employee")
@@ -367,6 +458,8 @@ namespace SmartAssetTrackingEF.Migrations
 
             modelBuilder.Entity("SmartAssetTrackingEF.Models.Employee", b =>
                 {
+                    b.Navigation("AccessBadge");
+
                     b.Navigation("AssignedAssets");
                 });
 

@@ -7,6 +7,7 @@ public class AppDbContext : DbContext
 {
     public DbSet<Office> Offices => Set<Office>();
     public DbSet<Employee> Employees => Set<Employee>();
+    public DbSet<AccessBadge> AccessBadges => Set<AccessBadge>();
     public DbSet<Asset> Assets => Set<Asset>();
     public DbSet<Laptop> Laptops => Set<Laptop>();
     public DbSet<DesktopComputer> DesktopComputers => Set<DesktopComputer>();
@@ -45,6 +46,21 @@ public class AppDbContext : DbContext
             .WithMany(e => e.AssignedAssets)
             .HasForeignKey(a => a.EmployeeId)
             .OnDelete(DeleteBehavior.Restrict);
+        // Configure strict 1:1 relationship: Employee <-> AccessBadge
+        modelBuilder.Entity<Employee>()
+            .HasOne(e => e.AccessBadge)
+            .WithOne(b => b.Employee)
+            .HasForeignKey<AccessBadge>(b => b.EmployeeId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // Seed AccessBadges (1:1 with seeded Employees)
+        modelBuilder.Entity<AccessBadge>().HasData(
+            new AccessBadge { Id = 1, BadgeNumber = "SEC-1001", AccessZone = "Server Room & R&D", IssuedDate = new DateTime(2024, 1, 15), IsActive = true, EmployeeId = 1 },
+            new AccessBadge { Id = 2, BadgeNumber = "SEC-1002", AccessZone = "Design Studio", IssuedDate = new DateTime(2024, 3, 10), IsActive = true, EmployeeId = 2 },
+            new AccessBadge { Id = 3, BadgeNumber = "SEC-2001", AccessZone = "Executive & Finance", IssuedDate = new DateTime(2023, 11, 1), IsActive = true, EmployeeId = 3 },
+            new AccessBadge { Id = 4, BadgeNumber = "SEC-3001", AccessZone = "All Floors (IT Admin)", IssuedDate = new DateTime(2024, 2, 20), IsActive = true, EmployeeId = 4 },
+            new AccessBadge { Id = 5, BadgeNumber = "SEC-4001", AccessZone = "Sales Floor", IssuedDate = new DateTime(2024, 4, 5), IsActive = true, EmployeeId = 5 }
+        );
 
         // 1. Seed Offices
         modelBuilder.Entity<Office>().HasData(
