@@ -13,8 +13,9 @@ The database (`SmartAssetTrackingDB`) follows **Third Normal Form (3NF)** to eli
 - **`Employees` (1) → `Assets` (N):** Assets are assigned to employees, automatically inheriting the employee's office and local currency conversion.
 - **Table-Per-Hierarchy (TPH) Inheritance:** `Laptop`, `DesktopComputer`, `MobilePhone`, and `Tablet` inherit from the abstract `Asset` base class and are persisted in `dbo.Assets` with an automatic `Discriminator` column.
 - **`Employees` (1) ↔ `AccessBadges` (1):** Strict One-to-One relationship enforced via a unique foreign key (`EmployeeId`), storing each employee's personal security badge number (`BadgeNumber`), access zone, and status.
+- **`Assets` (N) ↔ `SoftwareLicenses` (M):** Many-to-Many relationship persisted via the `dbo.AssetSoftwareLicenses` join table, tracking corporate software packages installed across multiple devices.
 
-![Entity Relationship Diagram](diagram.svg)
+![Entity Relationship Diagram](diagram.svg?v=3)
 
 ---
 
@@ -46,6 +47,7 @@ The database (`SmartAssetTrackingDB`) follows **Third Normal Form (3NF)** to eli
 - **Employee Management & Asset Assignment:** Create, view, and search employees (`FullName`, `Department`, `Email`, `Office`), inspect each employee's assigned hardware and total asset value, and reassign assets between employees.
 - **Maintenance Tracking:** Track `LastMaintenanceDate`, `NextMaintenanceDate`, and `MaintenanceNotes` per asset, log maintenance updates, and highlight overdue or upcoming service tasks (`MAINTENANCE DUE SOON`).
 - **Dashboard & LINQ Statistics:** Real-time corporate overview displaying total assets, total employees, total company asset value in USD, assigned asset count, assets close to expiration, and the most commonly used asset type.
+- **Software License Tracking (Many-to-Many):** Manage corporate software licenses (`Microsoft 365`, `JetBrains`, `Adobe Creative Cloud`), view which devices have each license installed, and assign new licenses to assets.
 
 ---
 
@@ -65,7 +67,7 @@ SmartAssetTrackingEF/
 │   ├── Office.cs                # Office entity with currency & exchange rate
 │   └── Tablet.cs                # Mobile Device subclass
 │   ├── AccessBadge.cs           # Security badge entity (1:1 with Employee)
-
+│   ├── SoftwareLicense.cs       # Software license entity (Many-to-Many with Asset)
 ├── Services/
 │   └── AssetService.cs          # Business logic, async EF queries, LINQ stats & exports
 ├── Program.cs                   # Color-coded interactive 10-option console UI
