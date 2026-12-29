@@ -50,6 +50,7 @@ public class AssetService
     {
         return await _context.Employees
             .Include(e => e.Office)
+            .Include(e => e.AccessBadge)
             .Include(e => e.AssignedAssets)
             .OrderBy(e => e.Id)
             .ToListAsync();
@@ -69,9 +70,23 @@ public class AssetService
             .ToList();
     }
 
-    // Create a new employee (Level 5)
+    //// Create a new employee (Level 5)
+    //public async Task AddEmployeeAsync(Employee employee)
+    //{
+    //    _context.Employees.Add(employee);
+    //    await _context.SaveChangesAsync();
+    //}
+    // Create a new employee and automatically issue a 1:1 AccessBadge
     public async Task AddEmployeeAsync(Employee employee)
     {
+        employee.AccessBadge ??= new AccessBadge
+        {
+            BadgeNumber = $"SEC-{Random.Shared.Next(5000, 9999)}",
+            AccessZone = $"{employee.Department} Zone",
+            IssuedDate = DateTime.Today,
+            IsActive = true
+        };
+
         _context.Employees.Add(employee);
         await _context.SaveChangesAsync();
     }

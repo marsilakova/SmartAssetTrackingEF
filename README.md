@@ -90,4 +90,4 @@ SmartAssetTrackingEF/
    *This single command creates `SmartAssetTrackingDB` and automatically seeds 4 offices, 5 employees, and 6 sample hardware assets with maintenance schedules.*
 5. **Run the application** (`F5`) and explore options `1` through `10` in the console menu.
 ## Presentation
-Project presentation slides (in Swedish) are available in [`docs/finish--SmartAssetTrackingEF_Presentation_SV_.pdf`](docs/finish--SmartAssetTrackingEF_Presentation_SV_.pdf).
+Project presentation slides (in Swedish) are available in [`docs/FINISHSmartAssetTrackingEF_Presentation.pdf`](docs/FINISHSmartAssetTrackingEF_Presentation.pdf).

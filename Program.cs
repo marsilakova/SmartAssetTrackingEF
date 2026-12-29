@@ -399,6 +399,41 @@ internal static class Program
                 break;
         }
     }
+    //private static void DisplayEmployeesTable(List<Employee> employees, string title)
+    //{
+    //    PrintSectionHeader($"{title} ({employees.Count} people)");
+    //    if (employees.Count == 0)
+    //    {
+    //        Console.WriteLine("No employees found.");
+    //        return;
+    //    }
+    //    const int width = 128;
+    //    Console.ForegroundColor = ConsoleColor.DarkCyan;
+    //    Console.WriteLine(new string('-', width));
+    //    Console.ForegroundColor = ConsoleColor.White;
+    //    Console.WriteLine($"{"ID",-4} {"Full Name",-20} {"Department",-14} {"Email",-22} {"Office",-18} {"Assets",-8} {"Total Value (Local)",-20}");
+    //    Console.ForegroundColor = ConsoleColor.DarkCyan;
+    //    Console.WriteLine(new string('-', width));
+    //    Console.ResetColor();
+    //    foreach (var emp in employees)
+    //    {
+    //        int assetCount = emp.AssignedAssets.Count;
+    //        decimal totalUsd = emp.AssignedAssets.Sum(a => a.PriceUSD);
+    //        decimal rate = emp.Office?.ExchangeRateToUsd ?? 1.0m;
+    //        string currency = emp.Office?.Currency ?? "USD";
+    //        decimal totalLocal = Math.Round(totalUsd * rate, 2);
+    //        string localStr = $"{totalLocal:N2} {currency}";
+    //        Console.Write($"{emp.Id,-4} {emp.FullName,-20} {emp.Department,-14} {emp.Email,-22} ");
+    //        Console.ForegroundColor = GetOfficeColor(emp.Office?.Country);
+    //        Console.Write($"{emp.Office?.Name ?? "N/A",-18} ");
+    //        Console.ResetColor();
+    //        Console.WriteLine($"{assetCount,-8} {localStr,-20}");
+    //    }
+    //    Console.ForegroundColor = ConsoleColor.DarkCyan;
+    //    Console.WriteLine(new string('-', width));
+    //    Console.ResetColor();
+    //}
+
     private static void DisplayEmployeesTable(List<Employee> employees, string title)
     {
         PrintSectionHeader($"{title} ({employees.Count} people)");
@@ -407,14 +442,16 @@ internal static class Program
             Console.WriteLine("No employees found.");
             return;
         }
-        const int width = 128;
+
+        const int width = 140;
         Console.ForegroundColor = ConsoleColor.DarkCyan;
         Console.WriteLine(new string('-', width));
         Console.ForegroundColor = ConsoleColor.White;
-        Console.WriteLine($"{"ID",-4} {"Full Name",-20} {"Department",-14} {"Email",-22} {"Office",-18} {"Assets",-8} {"Total Value (Local)",-20}");
+        Console.WriteLine($"{"ID",-4} {"Full Name",-20} {"Badge (1:1)",-13} {"Department",-14} {"Email",-22} {"Office",-18} {"Assets",-8} {"Total Value (Local)",-20}");
         Console.ForegroundColor = ConsoleColor.DarkCyan;
         Console.WriteLine(new string('-', width));
         Console.ResetColor();
+
         foreach (var emp in employees)
         {
             int assetCount = emp.AssignedAssets.Count;
@@ -423,17 +460,25 @@ internal static class Program
             string currency = emp.Office?.Currency ?? "USD";
             decimal totalLocal = Math.Round(totalUsd * rate, 2);
             string localStr = $"{totalLocal:N2} {currency}";
-            Console.Write($"{emp.Id,-4} {emp.FullName,-20} {emp.Department,-14} {emp.Email,-22} ");
+            string badgeStr = emp.AccessBadge?.BadgeNumber ?? "No Badge";
+
+            Console.Write($"{emp.Id,-4} {emp.FullName,-20} ");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.Write($"{badgeStr,-13} ");
+            Console.ResetColor();
+            Console.Write($"{emp.Department,-14} {emp.Email,-22} ");
             Console.ForegroundColor = GetOfficeColor(emp.Office?.Country);
             Console.Write($"{emp.Office?.Name ?? "N/A",-18} ");
             Console.ResetColor();
             Console.WriteLine($"{assetCount,-8} {localStr,-20}");
         }
+
         Console.ForegroundColor = ConsoleColor.DarkCyan;
         Console.WriteLine(new string('-', width));
         Console.ResetColor();
     }
-    // Option 7: Combined Search & Filter Assets (Level 4)
+
+    //// Option 7: Combined Search & Filter Assets (Level 4)
     private static async Task HandleSearchAndFilterMenuAsync(AssetService service)
     {
         PrintSectionHeader("SEARCH & FILTER ASSETS");
