@@ -1,8 +1,8 @@
-﻿# Smart Asset Tracking System (Entity Framework Core — Level 4)
+﻿# Smart Asset Tracking System (Entity Framework Core — Levels 1–5)
 
 A modern, color-coded **.NET 10 Console Application** built with **C#**, **Entity Framework Core**, and **SQL Server** to manage corporate physical assets across international offices.
 
-This project implements **Levels 1 through 4** of the *Smart Asset Tracking System* specification, featuring Object-Oriented inheritance (TPH), normalized 3NF relational database design, automatic currency conversion, 3-year hardware lifecycle alerts, LINQ search/filtering, and multi-format report exports.
+This project implements **all five levels (Levels 1–5)** of the *Smart Asset Tracking System* specification, combining Object-Oriented inheritance (TPH), normalized 3NF relational database design, automatic currency conversion, 3-year hardware lifecycle alerts, LINQ search/filtering, multi-format report exports, employee management, maintenance tracking, and an enterprise LINQ dashboard.
 
 ---
 
@@ -17,7 +17,7 @@ The database (`SmartAssetTrackingDB`) follows **Third Normal Form (3NF)** to eli
 
 ---
 
-## Key Features Implemented (Levels 1–4)
+## Key Features Implemented (Levels 1–5)
 
 ### Level 1 & 2 — OOP Inheritance, Full CRUD & Lifecycle Telemetry
 - **Asset Hierarchy:** `Asset` (abstract base) → `Laptop`, `DesktopComputer`, `MobilePhone`, `Tablet`.
@@ -29,7 +29,7 @@ The database (`SmartAssetTrackingDB`) follows **Third Normal Form (3NF)** to eli
   - ⬜ **NORMAL:** More than 6 months remaining.
 
 ### Level 3 — Multi-Office Support & Automatic Currency Conversion
-- Pre-configured international offices via EF Core **Data Seeding (`HasData`)**:
+- Pre-configured international offices via EF Core **Data Seeding (`HasData`)** with color-coded console headers:
   - **Stockholm Office** (Sweden — `SEK` / `kr`)
   - **New York Office** (USA — `USD` / `$`)
   - **Berlin Office** (Germany — `EUR` / `€`)
@@ -41,6 +41,11 @@ The database (`SmartAssetTrackingDB`) follows **Third Normal Form (3NF)** to eli
 - **LINQ Preset Filters:** View only expired assets, computers only, mobile devices only, or assets filtered by a specific office.
 - **Report Export:** Generate timestamped reports directly in **`.txt`**, **`.csv`** (Excel-ready), and **`.json`** formats.
 
+### Level 5 — Enterprise Asset Management Features
+- **Employee Management & Asset Assignment:** Create, view, and search employees (`FullName`, `Department`, `Email`, `Office`), inspect each employee's assigned hardware and total asset value, and reassign assets between employees.
+- **Maintenance Tracking:** Track `LastMaintenanceDate`, `NextMaintenanceDate`, and `MaintenanceNotes` per asset, log maintenance updates, and highlight overdue or upcoming service tasks (`MAINTENANCE DUE SOON`).
+- **Dashboard & LINQ Statistics:** Real-time corporate overview displaying total assets, total employees, total company asset value in USD, assigned asset count, assets close to expiration, and the most commonly used asset type.
+
 ---
 
 ## Project Structure
@@ -51,7 +56,7 @@ SmartAssetTrackingEF/
 │   └── AppDbContext.cs          # EF Core DbContext, Fluent API relations & Data Seeding
 ├── Migrations/                  # EF Core database migrations
 ├── Models/
-│   ├── Asset.cs                 # Abstract base entity with currency conversion logic
+│   ├── Asset.cs                 # Abstract base entity with currency & maintenance properties
 │   ├── DesktopComputer.cs       # Computer subclass
 │   ├── Employee.cs              # Employee entity linked to Office
 │   ├── Laptop.cs                # Computer subclass
@@ -59,9 +64,9 @@ SmartAssetTrackingEF/
 │   ├── Office.cs                # Office entity with currency & exchange rate
 │   └── Tablet.cs                # Mobile Device subclass
 ├── Services/
-│   └── AssetService.cs          # Business logic, async EF queries, LINQ filters & exports
-├── Program.cs                   # Color-coded interactive console UI & input validation
-├── diagram.svg                  # Vector ER Diagram of the database schema
+│   └── AssetService.cs          # Business logic, async EF queries, LINQ stats & exports
+├── Program.cs                   # Color-coded interactive 10-option console UI
+├── diagram.svg                  # Vector ER Diagram of the database schema (Levels 1–5)
 └── README.md                    # Project documentation
 ```
 
@@ -79,5 +84,5 @@ SmartAssetTrackingEF/
    ```powershell
    Update-Database
    ```
-   *This single command creates `SmartAssetTrackingDB` and automatically seeds 4 offices, 5 employees, and 6 sample hardware assets.*
+   *This single command creates `SmartAssetTrackingDB` and automatically seeds 4 offices, 5 employees, and 6 sample hardware assets with maintenance schedules.*
 5. **Run the application** (`F5`) and explore options `1` through `10` in the console menu.

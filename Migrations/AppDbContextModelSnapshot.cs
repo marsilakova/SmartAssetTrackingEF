@@ -42,9 +42,18 @@ namespace SmartAssetTrackingEF.Migrations
                     b.Property<int>("EmployeeId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("LastMaintenanceDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("MaintenanceNotes")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Model")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("NextMaintenanceDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("PriceUSD")
                         .HasPrecision(18, 2)
@@ -226,7 +235,10 @@ namespace SmartAssetTrackingEF.Migrations
                             Id = 3,
                             Brand = "Dell",
                             EmployeeId = 3,
+                            LastMaintenanceDate = new DateTime(2026, 11, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaintenanceNotes = "RAM upgrade to 32GB & dust cleaning",
                             Model = "OptiPlex 7010",
+                            NextMaintenanceDate = new DateTime(2027, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PriceUSD = 1300m,
                             PurchaseDate = new DateTime(2025, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             SerialNumber = "SN-DEL-2001",
@@ -246,7 +258,10 @@ namespace SmartAssetTrackingEF.Migrations
                             Id = 1,
                             Brand = "Apple",
                             EmployeeId = 1,
+                            LastMaintenanceDate = new DateTime(2026, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaintenanceNotes = "Battery health check & thermal paste cleaning",
                             Model = "MacBook Pro 16",
+                            NextMaintenanceDate = new DateTime(2027, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PriceUSD = 2200m,
                             PurchaseDate = new DateTime(2024, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             SerialNumber = "SN-MBP-1001",
@@ -257,7 +272,10 @@ namespace SmartAssetTrackingEF.Migrations
                             Id = 2,
                             Brand = "Lenovo",
                             EmployeeId = 4,
+                            LastMaintenanceDate = new DateTime(2026, 8, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaintenanceNotes = "Keyboard replacement completed",
                             Model = "ThinkPad X1 Carbon",
+                            NextMaintenanceDate = new DateTime(2027, 2, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PriceUSD = 1850m,
                             PurchaseDate = new DateTime(2024, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             SerialNumber = "SN-TPX-1002",
@@ -277,7 +295,10 @@ namespace SmartAssetTrackingEF.Migrations
                             Id = 4,
                             Brand = "Samsung",
                             EmployeeId = 5,
+                            LastMaintenanceDate = new DateTime(2026, 6, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaintenanceNotes = "Screen protector & charging port inspection",
                             Model = "Galaxy S24",
+                            NextMaintenanceDate = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PriceUSD = 950m,
                             PurchaseDate = new DateTime(2024, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             SerialNumber = "SN-SAM-3001",
@@ -288,7 +309,10 @@ namespace SmartAssetTrackingEF.Migrations
                             Id = 5,
                             Brand = "Apple",
                             EmployeeId = 2,
+                            LastMaintenanceDate = new DateTime(2026, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaintenanceNotes = "Annual OS diagnostics",
                             Model = "iPhone 15 Pro",
+                            NextMaintenanceDate = new DateTime(2027, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PriceUSD = 1199m,
                             PurchaseDate = new DateTime(2025, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             SerialNumber = "SN-IPH-3002",
@@ -308,7 +332,10 @@ namespace SmartAssetTrackingEF.Migrations
                             Id = 6,
                             Brand = "Apple",
                             EmployeeId = 1,
+                            LastMaintenanceDate = new DateTime(2026, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            MaintenanceNotes = "Initial setup & MDM profile check",
                             Model = "iPad Air M2",
+                            NextMaintenanceDate = new DateTime(2027, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PriceUSD = 799m,
                             PurchaseDate = new DateTime(2025, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             SerialNumber = "SN-IPD-4001",

@@ -62,24 +62,121 @@ public class AppDbContext : DbContext
             new Employee { Id = 4, FullName = "Erik Svensson", Department = "IT Support", Email = "erik.s@company.com", OfficeId = 3 },
             new Employee { Id = 5, FullName = "Mehmet Yilmaz", Department = "Sales", Email = "mehmet.y@company.com", OfficeId = 4 }
         );
-
-        // 3. Seed Assets assigned to Employees
+        // 3. Seed Assets assigned to Employees (including Level 5 Maintenance Tracking)
         modelBuilder.Entity<Laptop>().HasData(
-            new Laptop { Id = 1, Brand = "Apple", Model = "MacBook Pro 16", PurchaseDate = new DateTime(2024, 2, 10), PriceUSD = 2200m, SerialNumber = "SN-MBP-1001", WarrantyExpirationDate = new DateTime(2027, 2, 10), EmployeeId = 1 },
-            new Laptop { Id = 2, Brand = "Lenovo", Model = "ThinkPad X1 Carbon", PurchaseDate = new DateTime(2024, 5, 15), PriceUSD = 1850m, SerialNumber = "SN-TPX-1002", WarrantyExpirationDate = new DateTime(2027, 5, 15), EmployeeId = 4 }
+            new Laptop
+            {
+                Id = 1,
+                Brand = "Apple",
+                Model = "MacBook Pro 16",
+                PurchaseDate = new DateTime(2024, 2, 10),
+                PriceUSD = 2200m,
+                SerialNumber = "SN-MBP-1001",
+                WarrantyExpirationDate = new DateTime(2027, 2, 10),
+                LastMaintenanceDate = new DateTime(2026, 7, 10),
+                NextMaintenanceDate = new DateTime(2027, 1, 10), // Due soon!
+                MaintenanceNotes = "Battery health check & thermal paste cleaning",
+                EmployeeId = 1
+            },
+            new Laptop
+            {
+                Id = 2,
+                Brand = "Lenovo",
+                Model = "ThinkPad X1 Carbon",
+                PurchaseDate = new DateTime(2024, 5, 15),
+                PriceUSD = 1850m,
+                SerialNumber = "SN-TPX-1002",
+                WarrantyExpirationDate = new DateTime(2027, 5, 15),
+                LastMaintenanceDate = new DateTime(2026, 8, 1),
+                NextMaintenanceDate = new DateTime(2027, 2, 1),
+                MaintenanceNotes = "Keyboard replacement completed",
+                EmployeeId = 4
+            }
         );
 
         modelBuilder.Entity<DesktopComputer>().HasData(
-            new DesktopComputer { Id = 3, Brand = "Dell", Model = "OptiPlex 7010", PurchaseDate = new DateTime(2025, 6, 1), PriceUSD = 1300m, SerialNumber = "SN-DEL-2001", WarrantyExpirationDate = new DateTime(2028, 6, 1), EmployeeId = 3 }
+            new DesktopComputer
+            {
+                Id = 3,
+                Brand = "Dell",
+                Model = "OptiPlex 7010",
+                PurchaseDate = new DateTime(2025, 6, 1),
+                PriceUSD = 1300m,
+                SerialNumber = "SN-DEL-2001",
+                WarrantyExpirationDate = new DateTime(2028, 6, 1),
+                LastMaintenanceDate = new DateTime(2026, 11, 15),
+                NextMaintenanceDate = new DateTime(2027, 5, 15),
+                MaintenanceNotes = "RAM upgrade to 32GB & dust cleaning",
+                EmployeeId = 3
+            }
         );
 
         modelBuilder.Entity<MobilePhone>().HasData(
-            new MobilePhone { Id = 4, Brand = "Samsung", Model = "Galaxy S24", PurchaseDate = new DateTime(2024, 1, 20), PriceUSD = 950m, SerialNumber = "SN-SAM-3001", WarrantyExpirationDate = new DateTime(2026, 1, 20), EmployeeId = 5 },
-            new MobilePhone { Id = 5, Brand = "Apple", Model = "iPhone 15 Pro", PurchaseDate = new DateTime(2025, 9, 10), PriceUSD = 1199m, SerialNumber = "SN-IPH-3002", WarrantyExpirationDate = new DateTime(2027, 9, 10), EmployeeId = 2 }
+            new MobilePhone
+            {
+                Id = 4,
+                Brand = "Samsung",
+                Model = "Galaxy S24",
+                PurchaseDate = new DateTime(2024, 1, 20),
+                PriceUSD = 950m,
+                SerialNumber = "SN-SAM-3001",
+                WarrantyExpirationDate = new DateTime(2026, 1, 20),
+                LastMaintenanceDate = new DateTime(2026, 6, 20),
+                NextMaintenanceDate = new DateTime(2026, 12, 20), // Overdue / Due soon!
+                MaintenanceNotes = "Screen protector & charging port inspection",
+                EmployeeId = 5
+            },
+            new MobilePhone
+            {
+                Id = 5,
+                Brand = "Apple",
+                Model = "iPhone 15 Pro",
+                PurchaseDate = new DateTime(2025, 9, 10),
+                PriceUSD = 1199m,
+                SerialNumber = "SN-IPH-3002",
+                WarrantyExpirationDate = new DateTime(2027, 9, 10),
+                LastMaintenanceDate = new DateTime(2026, 9, 10),
+                NextMaintenanceDate = new DateTime(2027, 9, 10),
+                MaintenanceNotes = "Annual OS diagnostics",
+                EmployeeId = 2
+            }
         );
 
         modelBuilder.Entity<Tablet>().HasData(
-            new Tablet { Id = 6, Brand = "Apple", Model = "iPad Air M2", PurchaseDate = new DateTime(2025, 11, 5), PriceUSD = 799m, SerialNumber = "SN-IPD-4001", WarrantyExpirationDate = new DateTime(2027, 11, 5), EmployeeId = 1 }
+            new Tablet
+            {
+                Id = 6,
+                Brand = "Apple",
+                Model = "iPad Air M2",
+                PurchaseDate = new DateTime(2025, 11, 5),
+                PriceUSD = 799m,
+                SerialNumber = "SN-IPD-4001",
+                WarrantyExpirationDate = new DateTime(2027, 11, 5),
+                LastMaintenanceDate = new DateTime(2026, 11, 5),
+                NextMaintenanceDate = new DateTime(2027, 11, 5),
+                MaintenanceNotes = "Initial setup & MDM profile check",
+                EmployeeId = 1
+            }
         );
+
+
+        //// 3. Seed Assets assigned to Employees
+        //modelBuilder.Entity<Laptop>().HasData(
+        //    new Laptop { Id = 1, Brand = "Apple", Model = "MacBook Pro 16", PurchaseDate = new DateTime(2024, 2, 10), PriceUSD = 2200m, SerialNumber = "SN-MBP-1001", WarrantyExpirationDate = new DateTime(2027, 2, 10), EmployeeId = 1 },
+        //    new Laptop { Id = 2, Brand = "Lenovo", Model = "ThinkPad X1 Carbon", PurchaseDate = new DateTime(2024, 5, 15), PriceUSD = 1850m, SerialNumber = "SN-TPX-1002", WarrantyExpirationDate = new DateTime(2027, 5, 15), EmployeeId = 4 }
+        //);
+
+        //modelBuilder.Entity<DesktopComputer>().HasData(
+        //    new DesktopComputer { Id = 3, Brand = "Dell", Model = "OptiPlex 7010", PurchaseDate = new DateTime(2025, 6, 1), PriceUSD = 1300m, SerialNumber = "SN-DEL-2001", WarrantyExpirationDate = new DateTime(2028, 6, 1), EmployeeId = 3 }
+        //);
+
+        //modelBuilder.Entity<MobilePhone>().HasData(
+        //    new MobilePhone { Id = 4, Brand = "Samsung", Model = "Galaxy S24", PurchaseDate = new DateTime(2024, 1, 20), PriceUSD = 950m, SerialNumber = "SN-SAM-3001", WarrantyExpirationDate = new DateTime(2026, 1, 20), EmployeeId = 5 },
+        //    new MobilePhone { Id = 5, Brand = "Apple", Model = "iPhone 15 Pro", PurchaseDate = new DateTime(2025, 9, 10), PriceUSD = 1199m, SerialNumber = "SN-IPH-3002", WarrantyExpirationDate = new DateTime(2027, 9, 10), EmployeeId = 2 }
+        //);
+
+        //modelBuilder.Entity<Tablet>().HasData(
+        //    new Tablet { Id = 6, Brand = "Apple", Model = "iPad Air M2", PurchaseDate = new DateTime(2025, 11, 5), PriceUSD = 799m, SerialNumber = "SN-IPD-4001", WarrantyExpirationDate = new DateTime(2027, 11, 5), EmployeeId = 1 }
+        //);
     }
 }

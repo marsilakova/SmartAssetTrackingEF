@@ -18,18 +18,18 @@ internal static class Program
         while (true)
         {
             Console.Clear();
-            PrintBanner("SMART ASSET TRACKING SYSTEM (EF Core - Level 4)");
+            PrintBanner("SMART ASSET TRACKING SYSTEM (EF Core - Level 5)");
 
             PrintMenuOption("1", "View All Assets (Sorted & Lifecycle Color-Coded)");
             PrintMenuOption("2", "Add New Asset (Create)");
-            PrintMenuOption("3", "Update Existing Asset (Update)");
+            PrintMenuOption("3", "Update / Reassign Asset (Update)");
             PrintMenuOption("4", "Delete Asset (Delete)");
-            PrintMenuOption("5", "View Office Reports & Currency Totals (Color-Coded Offices)");
-            PrintMenuOption("6", "Add New Office or Employee");
-            PrintMenuOption("7", "Search Assets (Brand / Model / Office / Employee / Year)");
-            PrintMenuOption("8", "Filter Assets (Expired / Computers / Mobile / By Office)");
-            PrintMenuOption("9", "Export Report (TXT / CSV / JSON)");
-            PrintMenuOption("10", "View All Employees & Assigned Assets");
+            PrintMenuOption("5", "Office Reports & Currency Totals (Level 3)");
+            PrintMenuOption("6", "Employees & Offices (View / Search / Add)");
+            PrintMenuOption("7", "Search & Filter Assets (Level 4)");
+            PrintMenuOption("8", "Maintenance Tracking & Due Soon Alerts (Level 5)");
+            PrintMenuOption("9", "Dashboard & LINQ Statistics (Level 5)");
+            PrintMenuOption("10", "Export Report (TXT / CSV / JSON)");
             PrintMenuOption("0", "Exit", ConsoleColor.DarkGray);
 
             Console.ForegroundColor = ConsoleColor.Cyan;
@@ -59,19 +59,19 @@ internal static class Program
                         await HandleOfficeReportsAsync(assetService);
                         break;
                     case "6":
-                        await HandleAddOfficeOrEmployeeAsync(assetService);
+                        await HandleEmployeesAndOfficesMenuAsync(assetService);
                         break;
                     case "7":
-                        await HandleSearchAssetsAsync(assetService);
+                        await HandleSearchAndFilterMenuAsync(assetService);
                         break;
                     case "8":
-                        await HandleFilterAssetsAsync(assetService);
+                        await HandleMaintenanceMenuAsync(assetService);
                         break;
                     case "9":
-                        await HandleExportReportAsync(assetService);
+                        await HandleDashboardAsync(assetService);
                         break;
                     case "10":
-                        await HandleViewEmployeesAsync(assetService);
+                        await HandleExportReportAsync(assetService);
                         break;
                     case "0":
                         PrintSuccess("Exiting application. Goodbye!");
@@ -108,7 +108,7 @@ internal static class Program
         return ConsoleColor.DarkYellow;
     }
 
-    // UI Helper methods for colorful console output
+    // UI Helper methods
     private static void PrintBanner(string title)
     {
         Console.ForegroundColor = ConsoleColor.Cyan;
@@ -150,7 +150,7 @@ internal static class Program
         Console.ResetColor();
     }
 
-    // Display formatted & lifecycle color-coded asset table (Level 2 & 3)
+    // Option 1: Display formatted & lifecycle color-coded asset table
     private static void DisplayAssetsTable(List<Asset> assets, string title)
     {
         PrintSectionHeader($"{title} ({assets.Count} items)");
@@ -196,53 +196,13 @@ internal static class Program
         Console.ResetColor();
     }
 
-    // Option 10: View all employees with color-coded offices
-    private static async Task HandleViewEmployeesAsync(AssetService service)
-    {
-        var employees = await service.GetAllEmployeesAsync();
-        PrintSectionHeader($"ALL EMPLOYEES & ASSIGNED ASSETS ({employees.Count} people)");
-
-        const int width = 120;
-        Console.ForegroundColor = ConsoleColor.DarkCyan;
-        Console.WriteLine(new string('-', width));
-        Console.ForegroundColor = ConsoleColor.White;
-        Console.WriteLine($"{"ID",-4} {"Full Name",-20} {"Department",-14} {"Office",-19} {"Assets",-8} {"Total Value (Local)",-21} {"Total (USD)",-12}");
-        Console.ForegroundColor = ConsoleColor.DarkCyan;
-        Console.WriteLine(new string('-', width));
-        Console.ResetColor();
-
-        foreach (var emp in employees)
-        {
-            int assetCount = emp.AssignedAssets.Count;
-            decimal totalUsd = emp.AssignedAssets.Sum(a => a.PriceUSD);
-            decimal rate = emp.Office?.ExchangeRateToUsd ?? 1.0m;
-            string currency = emp.Office?.Currency ?? "USD";
-            decimal totalLocal = Math.Round(totalUsd * rate, 2);
-
-            string localStr = $"{totalLocal:N2} {currency}";
-            string usdStr = $"${totalUsd:N2}";
-
-            Console.Write($"{emp.Id,-4} {emp.FullName,-20} {emp.Department,-14} ");
-
-            // Highlight each office in its own signature color
-            Console.ForegroundColor = GetOfficeColor(emp.Office?.Country);
-            Console.Write($"{emp.Office?.Name ?? "N/A",-19} ");
-            Console.ResetColor();
-
-            Console.WriteLine($"{assetCount,-8} {localStr,-21} {usdStr,-12}");
-        }
-
-        Console.ForegroundColor = ConsoleColor.DarkCyan;
-        Console.WriteLine(new string('-', width));
-        Console.ResetColor();
-    }
-
-    // Create new asset
+    // Option 2: Create new asset
     private static async Task HandleAddAssetAsync(AssetService service)
     {
         PrintSectionHeader("ADD NEW ASSET");
         Console.WriteLine("Select Asset Type: 1. Laptop | 2. Desktop | 3. Mobile Phone | 4. Tablet");
         string typeChoice = ReadLine("Choice (1-4): ").Trim();
+
         Asset? newAsset = typeChoice switch
         {
             "1" => new Laptop(),
@@ -251,17 +211,20 @@ internal static class Program
             "4" => new Tablet(),
             _ => null
         };
+
         if (newAsset is null)
         {
             PrintError("Invalid asset type selected.");
             return;
         }
+
         var employees = await service.GetAllEmployeesAsync();
         if (employees.Count == 0)
         {
             PrintError("No employees found. Please add an employee first.");
             return;
         }
+
         Console.WriteLine("\nAvailable Employees:");
         foreach (var emp in employees)
         {
@@ -270,12 +233,14 @@ internal static class Program
             Console.WriteLine($"{emp.Office?.Name} [{emp.Office?.Currency}]");
             Console.ResetColor();
         }
+
         int employeeId = ReadInt("Enter Employee ID to assign this asset: ");
         if (!employees.Any(e => e.Id == employeeId))
         {
             PrintError("Employee ID does not exist.");
             return;
         }
+
         newAsset.Brand = ReadRequired("Enter Brand: ");
         newAsset.Model = ReadRequired("Enter Model: ");
         newAsset.SerialNumber = ReadRequired("Enter Serial Number: ");
@@ -283,14 +248,16 @@ internal static class Program
         newAsset.WarrantyExpirationDate = ReadDate("Enter Warranty Expiration Date (yyyy-MM-dd): ");
         newAsset.PriceUSD = ReadDecimal("Enter Purchase Price (USD): ");
         newAsset.EmployeeId = employeeId;
+
         await service.AddAssetAsync(newAsset);
         PrintSuccess("Asset added and saved to database!");
     }
-    // Update existing asset
+
+    // Option 3: Update or reassign existing asset
     private static async Task HandleUpdateAssetAsync(AssetService service)
     {
         var allAssets = await service.GetAllAssetsSortedAsync();
-        DisplayAssetsTable(allAssets, "SELECT ASSET TO UPDATE");
+        DisplayAssetsTable(allAssets, "SELECT ASSET TO UPDATE / REASSIGN");
         int id = ReadInt("Enter Asset ID to update: ");
         var asset = await service.GetAssetByIdAsync(id);
         if (asset is null)
@@ -312,7 +279,7 @@ internal static class Program
         {
             asset.PriceUSD = newPrice;
         }
-        string empStr = ReadLine($"Employee ID [{asset.EmployeeId}]: ").Trim();
+        string empStr = ReadLine($"Reassign to Employee ID [{asset.EmployeeId}]: ").Trim();
         if (!string.IsNullOrEmpty(empStr) && int.TryParse(empStr, out int newEmpId))
         {
             var employees = await service.GetAllEmployeesAsync();
@@ -328,7 +295,7 @@ internal static class Program
         await service.UpdateAssetAsync(asset);
         PrintSuccess("Asset updated in database!");
     }
-    // Delete asset
+    // Option 4: Delete asset
     private static async Task HandleDeleteAssetAsync(AssetService service)
     {
         var allAssets = await service.GetAllAssetsSortedAsync();
@@ -346,7 +313,7 @@ internal static class Program
         else
             PrintError($"Asset with ID {id} not found.");
     }
-    // Level 3: Office reports with each office highlighted in its own color
+    // Option 5: Office reports with color-coded offices
     private static async Task HandleOfficeReportsAsync(AssetService service)
     {
         var offices = await service.GetAllOfficesAsync();
@@ -373,83 +340,125 @@ internal static class Program
             }
         }
     }
-    // Add a new Office or Employee
-    private static async Task HandleAddOfficeOrEmployeeAsync(AssetService service)
+    // Option 6: Combined Employees & Offices Management (Level 3 & Level 5)
+    private static async Task HandleEmployeesAndOfficesMenuAsync(AssetService service)
     {
-        PrintSectionHeader("ADD NEW OFFICE OR EMPLOYEE");
-        Console.WriteLine("1. Add New Office | 2. Add New Employee");
-        string subChoice = ReadLine("Choice (1-2): ").Trim();
-        if (subChoice == "1")
-        {
-            var office = new Office
-            {
-                Name = ReadRequired("Office Name (e.g. London Office): "),
-                Country = ReadRequired("Country (e.g. UK): "),
-                Currency = ReadRequired("Currency Code (e.g. GBP): ").ToUpper(),
-                CurrencySymbol = ReadRequired("Currency Symbol (e.g. £): "),
-                ExchangeRateToUsd = ReadDecimal("Exchange Rate (1 USD = ? Local Currency): ")
-            };
-            await service.AddOfficeAsync(office);
-            PrintSuccess("New office added!");
-        }
-        else if (subChoice == "2")
-        {
-            var offices = await service.GetAllOfficesAsync();
-            foreach (var o in offices)
-            {
-                Console.ForegroundColor = GetOfficeColor(o.Country);
-                Console.WriteLine($"  ID: {o.Id} | {o.Name} ({o.Country})");
-                Console.ResetColor();
-            }
-            int officeId = ReadInt("Enter Office ID for the new employee: ");
-            if (!offices.Any(o => o.Id == officeId))
-            {
-                PrintError("Office ID not found.");
-                return;
-            }
-            var employee = new Employee
-            {
-                FullName = ReadRequired("Employee Full Name: "),
-                Department = ReadRequired("Department (e.g. IT, HR, Sales): "),
-                Email = ReadRequired("Email: "),
-                OfficeId = officeId
-            };
-            await service.AddEmployeeAsync(employee);
-            PrintSuccess("New employee added!");
-        }
-        else
-        {
-            PrintError("Invalid option.");
-        }
-    }
-    // Level 4: Search assets
-    private static async Task HandleSearchAssetsAsync(AssetService service)
-    {
-        string term = ReadRequired("\nEnter search keyword (brand, model, office, employee, or year): ");
-        var results = await service.SearchAssetsAsync(term);
-        DisplayAssetsTable(results, $"SEARCH RESULTS FOR '{term}'");
-    }
-    // Level 4: Filter assets
-    private static async Task HandleFilterAssetsAsync(AssetService service)
-    {
-        PrintSectionHeader("FILTER ASSETS");
-        Console.WriteLine("1. Show Only Expired Assets");
-        Console.WriteLine("2. Show Only Computers");
-        Console.WriteLine("3. Show Only Mobile Devices");
-        Console.WriteLine("4. Show Assets by Office");
-        string filterChoice = ReadLine("Choice (1-4): ").Trim();
-        switch (filterChoice)
+        PrintSectionHeader("EMPLOYEES & OFFICES MANAGEMENT");
+        Console.WriteLine("1. View All Employees & Assigned Assets");
+        Console.WriteLine("2. Search Employee (Name / Department / Email / Office)");
+        Console.WriteLine("3. Add New Employee");
+        Console.WriteLine("4. Add New Office");
+        string subChoice = ReadLine("Choice (1-4): ").Trim();
+        switch (subChoice)
         {
             case "1":
-                DisplayAssetsTable(await service.FilterAssetsAsync("expired"), "EXPIRED ASSETS");
+                DisplayEmployeesTable(await service.GetAllEmployeesAsync(), "ALL EMPLOYEES & ASSIGNED ASSETS");
                 break;
             case "2":
-                DisplayAssetsTable(await service.FilterAssetsAsync("computers"), "COMPUTERS ONLY");
+                string term = ReadRequired("Enter search keyword: ");
+                DisplayEmployeesTable(await service.SearchEmployeesAsync(term), $"EMPLOYEE SEARCH: '{term}'");
                 break;
             case "3":
-                DisplayAssetsTable(await service.FilterAssetsAsync("mobile"), "MOBILE DEVICES ONLY");
+                var offices = await service.GetAllOfficesAsync();
+                foreach (var o in offices)
+                {
+                    Console.ForegroundColor = GetOfficeColor(o.Country);
+                    Console.WriteLine($"  ID: {o.Id} | {o.Name} ({o.Country})");
+                    Console.ResetColor();
+                }
+                int officeId = ReadInt("Enter Office ID for the new employee: ");
+                if (!offices.Any(o => o.Id == officeId))
+                {
+                    PrintError("Office ID not found.");
+                    return;
+                }
+                var employee = new Employee
+                {
+                    FullName = ReadRequired("Employee Full Name: "),
+                    Department = ReadRequired("Department (e.g. IT, HR, Sales): "),
+                    Email = ReadRequired("Email: "),
+                    OfficeId = officeId
+                };
+                await service.AddEmployeeAsync(employee);
+                PrintSuccess("New employee added!");
                 break;
             case "4":
+                var office = new Office
+                {
+                    Name = ReadRequired("Office Name (e.g. London Office): "),
+                    Country = ReadRequired("Country (e.g. UK): "),
+                    Currency = ReadRequired("Currency Code (e.g. GBP): ").ToUpper(),
+                    CurrencySymbol = ReadRequired("Currency Symbol (e.g. £): "),
+                    ExchangeRateToUsd = ReadDecimal("Exchange Rate (1 USD = ? Local Currency): ")
+                };
+                await service.AddOfficeAsync(office);
+                PrintSuccess("New office added!");
+                break;
+            default:
+                PrintError("Invalid option.");
+                break;
+        }
+    }
+    private static void DisplayEmployeesTable(List<Employee> employees, string title)
+    {
+        PrintSectionHeader($"{title} ({employees.Count} people)");
+        if (employees.Count == 0)
+        {
+            Console.WriteLine("No employees found.");
+            return;
+        }
+        const int width = 128;
+        Console.ForegroundColor = ConsoleColor.DarkCyan;
+        Console.WriteLine(new string('-', width));
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine($"{"ID",-4} {"Full Name",-20} {"Department",-14} {"Email",-22} {"Office",-18} {"Assets",-8} {"Total Value (Local)",-20}");
+        Console.ForegroundColor = ConsoleColor.DarkCyan;
+        Console.WriteLine(new string('-', width));
+        Console.ResetColor();
+        foreach (var emp in employees)
+        {
+            int assetCount = emp.AssignedAssets.Count;
+            decimal totalUsd = emp.AssignedAssets.Sum(a => a.PriceUSD);
+            decimal rate = emp.Office?.ExchangeRateToUsd ?? 1.0m;
+            string currency = emp.Office?.Currency ?? "USD";
+            decimal totalLocal = Math.Round(totalUsd * rate, 2);
+            string localStr = $"{totalLocal:N2} {currency}";
+            Console.Write($"{emp.Id,-4} {emp.FullName,-20} {emp.Department,-14} {emp.Email,-22} ");
+            Console.ForegroundColor = GetOfficeColor(emp.Office?.Country);
+            Console.Write($"{emp.Office?.Name ?? "N/A",-18} ");
+            Console.ResetColor();
+            Console.WriteLine($"{assetCount,-8} {localStr,-20}");
+        }
+        Console.ForegroundColor = ConsoleColor.DarkCyan;
+        Console.WriteLine(new string('-', width));
+        Console.ResetColor();
+    }
+    // Option 7: Combined Search & Filter Assets (Level 4)
+    private static async Task HandleSearchAndFilterMenuAsync(AssetService service)
+    {
+        PrintSectionHeader("SEARCH & FILTER ASSETS");
+        Console.WriteLine("1. Search by Keyword (Brand / Model / Office / Employee / Year)");
+        Console.WriteLine("2. Filter: Show Only Expired Assets");
+        Console.WriteLine("3. Filter: Show Only Computers");
+        Console.WriteLine("4. Filter: Show Only Mobile Devices");
+        Console.WriteLine("5. Filter: Show Assets by Office");
+        string choice = ReadLine("Choice (1-5): ").Trim();
+        switch (choice)
+        {
+            case "1":
+                string term = ReadRequired("Enter search keyword: ");
+                DisplayAssetsTable(await service.SearchAssetsAsync(term), $"SEARCH RESULTS FOR '{term}'");
+                break;
+            case "2":
+                DisplayAssetsTable(await service.FilterAssetsAsync("expired"), "EXPIRED ASSETS");
+                break;
+            case "3":
+                DisplayAssetsTable(await service.FilterAssetsAsync("computers"), "COMPUTERS ONLY");
+                break;
+            case "4":
+                DisplayAssetsTable(await service.FilterAssetsAsync("mobile"), "MOBILE DEVICES ONLY");
+                break;
+            case "5":
                 var offices = await service.GetAllOfficesAsync();
                 foreach (var o in offices)
                 {
@@ -461,11 +470,109 @@ internal static class Program
                 DisplayAssetsTable(await service.FilterAssetsAsync("office", officeId), $"ASSETS IN OFFICE ID {officeId}");
                 break;
             default:
-                PrintError("Invalid filter option.");
+                PrintError("Invalid option.");
                 break;
         }
     }
-    // Level 4: Export report
+    // Option 8: Maintenance Tracking (Level 5)
+    private static async Task HandleMaintenanceMenuAsync(AssetService service)
+    {
+        PrintSectionHeader("MAINTENANCE TRACKING & ALERTS (LEVEL 5)");
+        Console.WriteLine("1. View Maintenance Schedule for All Assets");
+        Console.WriteLine("2. View Assets Due Soon (Overdue or Within 30 Days)");
+        Console.WriteLine("3. Log / Update Maintenance for an Asset");
+        string choice = ReadLine("Choice (1-3): ").Trim();
+        switch (choice)
+        {
+            case "1":
+                DisplayMaintenanceTable(await service.GetAllAssetsSortedAsync(), "ALL ASSETS MAINTENANCE SCHEDULE");
+                break;
+            case "2":
+                DisplayMaintenanceTable(await service.GetMaintenanceDueSoonAsync(), "ASSETS WITH MAINTENANCE DUE SOON");
+                break;
+            case "3":
+                var assets = await service.GetAllAssetsSortedAsync();
+                DisplayMaintenanceTable(assets, "SELECT ASSET TO LOG MAINTENANCE");
+                int assetId = ReadInt("Enter Asset ID: ");
+                if (!assets.Any(a => a.Id == assetId))
+                {
+                    PrintError("Asset ID not found.");
+                    return;
+                }
+                DateTime lastDate = ReadDate("Enter Last Maintenance Date (yyyy-MM-dd): ");
+                DateTime nextDate = ReadDate("Enter Next Maintenance Date (yyyy-MM-dd): ");
+                string notes = ReadRequired("Enter Maintenance Notes: ");
+                await service.UpdateMaintenanceAsync(assetId, lastDate, nextDate, notes);
+                PrintSuccess("Maintenance record updated!");
+                break;
+            default:
+                PrintError("Invalid option.");
+                break;
+        }
+    }
+    private static void DisplayMaintenanceTable(List<Asset> assets, string title)
+    {
+        PrintSectionHeader($"{title} ({assets.Count} items)");
+        if (assets.Count == 0)
+        {
+            Console.WriteLine("No maintenance records found.");
+            return;
+        }
+        const int width = 135;
+        Console.ForegroundColor = ConsoleColor.DarkCyan;
+        Console.WriteLine(new string('-', width));
+        Console.ForegroundColor = ConsoleColor.White;
+        Console.WriteLine($"{"ID",-4} {"Asset",-24} {"Owner",-18} {"Last Maint.",-13} {"Next Maint.",-13} {"Alert",-22} {"Notes",-35}");
+        Console.ForegroundColor = ConsoleColor.DarkCyan;
+        Console.WriteLine(new string('-', width));
+        Console.ResetColor();
+        DateTime threshold = DateTime.Today.AddDays(30);
+        foreach (var a in assets)
+        {
+            bool isDueSoon = a.NextMaintenanceDate.HasValue && a.NextMaintenanceDate.Value.Date <= threshold;
+            string alertText = !a.NextMaintenanceDate.HasValue
+            ? "NOT SCHEDULED"
+            : isDueSoon ? "MAINTENANCE DUE SOON" : "OK";
+            if (isDueSoon)
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+            }
+            string assetName = $"{a.Brand} {a.Model}";
+            string lastStr = a.LastMaintenanceDate?.ToString("yyyy-MM-dd") ?? "-";
+            string nextStr = a.NextMaintenanceDate?.ToString("yyyy-MM-dd") ?? "-";
+            string notes = a.MaintenanceNotes ?? "-";
+            Console.WriteLine($"{a.Id,-4} {assetName,-24} {a.Employee?.FullName ?? "-",-18} {lastStr,-13} {nextStr,-13} {alertText,-22} {notes,-35}");
+            Console.ResetColor();
+        }
+        Console.ForegroundColor = ConsoleColor.DarkCyan;
+        Console.WriteLine(new string('-', width));
+        Console.ResetColor();
+    }
+    // Option 9: Dashboard & LINQ Statistics (Level 5)
+    private static async Task HandleDashboardAsync(AssetService service)
+    {
+        var stats = await service.GetDashboardStatsAsync();
+        PrintBanner("ENTERPRISE ASSET DASHBOARD & LINQ STATISTICS");
+        Console.WriteLine();
+        PrintStatCard("Total Number of Assets:", $"{stats.TotalAssets} devices", ConsoleColor.Cyan);
+        PrintStatCard("Total Number of Employees:", $"{stats.TotalEmployees} people", ConsoleColor.Green);
+        PrintStatCard("Total Company Asset Value:", $"${stats.TotalCompanyValueUsd:N2} USD", ConsoleColor.Yellow);
+        PrintStatCard("Assets Assigned to Employees:", $"{stats.AssignedAssetsCount} / {stats.TotalAssets} assigned", ConsoleColor.Blue);
+        PrintStatCard("Assets Close to Expiration (<6m):", $"{stats.ExpiringSoonCount} devices", stats.ExpiringSoonCount > 0 ? ConsoleColor.Red : ConsoleColor.Green);
+        PrintStatCard("Most Commonly Used Asset Type:", $"{stats.MostCommonAssetType} ({stats.MostCommonAssetTypeCount} units)", ConsoleColor.Magenta);
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.WriteLine("\n=================================================================");
+        Console.ResetColor();
+    }
+    private static void PrintStatCard(string label, string value, ConsoleColor valueColor)
+    {
+        Console.ForegroundColor = ConsoleColor.Gray;
+        Console.Write($"  • {label,-36} ");
+        Console.ForegroundColor = valueColor;
+        Console.WriteLine(value);
+        Console.ResetColor();
+    }
+    // Option 10: Export report
     private static async Task HandleExportReportAsync(AssetService service)
     {
         PrintSectionHeader("EXPORT REPORT");

@@ -11,7 +11,11 @@ public abstract class Asset
     public decimal PriceUSD { get; set; }
     public string SerialNumber { get; set; } = string.Empty;
     public DateTime WarrantyExpirationDate { get; set; }
-
+    //
+    // Level 5: Maintenance Tracking properties
+    public DateTime? LastMaintenanceDate { get; set; }
+    public DateTime? NextMaintenanceDate { get; set; }
+    public string? MaintenanceNotes { get; set; }
     // Foreign key to Employees table (Normalized 3NF: Asset -> Employee -> Office)
     public int EmployeeId { get; set; }
     public Employee? Employee { get; set; }

@@ -7,6 +7,18 @@ using SmartAssetTrackingEF.Models;
 
 namespace SmartAssetTrackingEF.Services;
 
+// DTO for Level 5 Dashboard & Statistics
+public class DashboardStats
+{
+    public int TotalAssets { get; set; }
+    public int TotalEmployees { get; set; }
+    public decimal TotalCompanyValueUsd { get; set; }
+    public int ExpiringSoonCount { get; set; }
+    public int AssignedAssetsCount { get; set; }
+    public string MostCommonAssetType { get; set; } = "N/A";
+    public int MostCommonAssetTypeCount { get; set; }
+}
+
 public class AssetService
 {
     private readonly AppDbContext _context;
@@ -33,16 +45,7 @@ public class AssetService
         await _context.SaveChangesAsync();
     }
 
-    //// Read all employees with their office
-    //public async Task<List<Employee>> GetAllEmployeesAsync()
-    //{
-    //    return await _context.Employees
-    //        .Include(e => e.Office)
-    //        .OrderBy(e => e.Id)
-    //        .ToListAsync();
-    //}
-
-    // Read all employees with their office and assigned assets
+    // Read all employees with their office and assigned assets (Level 5)
     public async Task<List<Employee>> GetAllEmployeesAsync()
     {
         return await _context.Employees
@@ -52,7 +55,21 @@ public class AssetService
             .ToListAsync();
     }
 
-    // Create a new employee
+    // Search employees by name, department, email, or office (Level 5)
+    public async Task<List<Employee>> SearchEmployeesAsync(string searchTerm)
+    {
+        var employees = await GetAllEmployeesAsync();
+        string term = searchTerm.Trim();
+
+        return employees.Where(e =>
+            e.FullName.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            e.Department.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            e.Email.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+            (e.Office != null && e.Office.Name.Contains(term, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+    }
+
+    // Create a new employee (Level 5)
     public async Task AddEmployeeAsync(Employee employee)
     {
         _context.Employees.Add(employee);
@@ -89,7 +106,7 @@ public class AssetService
             .FirstOrDefaultAsync(a => a.Id == id);
     }
 
-    // Update an existing asset (Level 2)
+    // Update an existing asset (Level 2 & 5 reassignment)
     public async Task UpdateAssetAsync(Asset asset)
     {
         _context.Assets.Update(asset);
@@ -108,6 +125,59 @@ public class AssetService
         _context.Assets.Remove(asset);
         await _context.SaveChangesAsync();
         return true;
+    }
+
+    // Level 5: Update maintenance schedule and notes for an asset
+    public async Task<bool> UpdateMaintenanceAsync(int assetId, DateTime lastDate, DateTime nextDate, string notes)
+    {
+        var asset = await _context.Assets.FindAsync(assetId);
+        if (asset is null)
+        {
+            return false;
+        }
+
+        asset.LastMaintenanceDate = lastDate;
+        asset.NextMaintenanceDate = nextDate;
+        asset.MaintenanceNotes = notes;
+
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
+    // Level 5: Get assets whose next maintenance date is overdue or within the next 30 days
+    public async Task<List<Asset>> GetMaintenanceDueSoonAsync()
+    {
+        var assets = await GetAllAssetsSortedAsync();
+        DateTime threshold = DateTime.Today.AddDays(30);
+
+        return assets
+            .Where(a => a.NextMaintenanceDate.HasValue && a.NextMaintenanceDate.Value.Date <= threshold)
+            .OrderBy(a => a.NextMaintenanceDate)
+            .ToList();
+    }
+
+    // Level 5: Calculate all Dashboard & Statistics metrics using LINQ
+    public async Task<DashboardStats> GetDashboardStatsAsync()
+    {
+        var assets = await GetAllAssetsSortedAsync();
+        var employees = await GetAllEmployeesAsync();
+        DateTime today = DateTime.Today;
+
+        var topTypeGroup = assets
+            .GroupBy(a => a.AssetType)
+            .OrderByDescending(g => g.Count())
+            .FirstOrDefault();
+
+        return new DashboardStats
+        {
+            TotalAssets = assets.Count,
+            TotalEmployees = employees.Count,
+            TotalCompanyValueUsd = assets.Sum(a => a.PriceUSD),
+            ExpiringSoonCount = assets.Count(a => (a.PurchaseDate.AddYears(3) - today).TotalDays < 180),
+            AssignedAssetsCount = assets.Count(a => a.EmployeeId > 0),
+            MostCommonAssetType = topTypeGroup?.Key ?? "N/A",
+            MostCommonAssetTypeCount = topTypeGroup?.Count() ?? 0
+        };
     }
 
     // Search assets by brand, model, office, employee, or purchase year (Level 4)
@@ -169,7 +239,7 @@ public class AssetService
         return "NORMAL";
     }
 
-    // Export reports to TXT, CSV, and JSON files (Level 4)
+    // Export reports to TXT, CSV, and JSON files (Level 4 & 5)
     public async Task<string> ExportReportAsync(string format)
     {
         var assets = await GetAllAssetsSortedAsync();
@@ -181,7 +251,7 @@ public class AssetService
         {
             case "csv":
                 var csv = new StringBuilder();
-                csv.AppendLine("Id,Category,Type,Brand,Model,SerialNumber,Employee,Office,Country,PurchaseDate,WarrantyExpiration,PriceUSD,LocalPrice,Currency,Status");
+                csv.AppendLine("Id,Category,Type,Brand,Model,SerialNumber,Employee,Office,Country,PurchaseDate,WarrantyExpiration,LastMaintenance,NextMaintenance,MaintenanceNotes,PriceUSD,LocalPrice,Currency,Status");
                 foreach (var a in assets)
                 {
                     string status = GetLifecycleStatus(a.PurchaseDate, out _);
@@ -197,14 +267,16 @@ public class AssetService
                         a.Office?.Country ?? "-",
                         a.PurchaseDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                         a.WarrantyExpirationDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                        a.PriceUSD.ToString(CultureInfo.InvariantCulture),
-                        a.LocalPrice.ToString(CultureInfo.InvariantCulture),
-                        a.CurrencyCode,
-                        status));
+                        a.LastMaintenanceDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "-",
+                        a.NextMaintenanceDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "-",
+                        $"\"{a.MaintenanceNotes ?? "-"}\"",
+a.PriceUSD.ToString(CultureInfo.InvariantCulture),
+a.LocalPrice.ToString(CultureInfo.InvariantCulture),
+a.CurrencyCode,
+status));
                 }
                 await File.WriteAllTextAsync(fullPath, csv.ToString(), Encoding.UTF8);
                 break;
-
             case "json":
                 var exportData = assets.Select(a => new
                 {
@@ -219,6 +291,9 @@ public class AssetService
                     Country = a.Office?.Country ?? "-",
                     PurchaseDate = a.PurchaseDate.ToString("yyyy-MM-dd"),
                     WarrantyExpirationDate = a.WarrantyExpirationDate.ToString("yyyy-MM-dd"),
+                    LastMaintenanceDate = a.LastMaintenanceDate?.ToString("yyyy-MM-dd"),
+                    NextMaintenanceDate = a.NextMaintenanceDate?.ToString("yyyy-MM-dd"),
+                    a.MaintenanceNotes,
                     a.PriceUSD,
                     a.LocalPrice,
                     a.CurrencyCode,
@@ -227,24 +302,23 @@ public class AssetService
                 string json = JsonSerializer.Serialize(exportData, new JsonSerializerOptions { WriteIndented = true });
                 await File.WriteAllTextAsync(fullPath, json, Encoding.UTF8);
                 break;
-
             default: // txt
                 var txt = new StringBuilder();
                 txt.AppendLine("=== SMART ASSET TRACKING REPORT ===");
                 txt.AppendLine($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm}");
-                txt.AppendLine(new string('-', 125));
-                txt.AppendLine($"{"ID",-4} {"Category",-15} {"Type",-13} {"Brand",-10} {"Model",-18} {"Employee",-18} {"Office",-18} {"Local Price",-15} {"Status",-12}");
-                txt.AppendLine(new string('-', 125));
+                txt.AppendLine(new string('-', 135));
+                txt.AppendLine($"{"ID",-4} {"Type",-13} {"Brand",-10} {"Model",-18} {"Employee",-18} {"Office",-18} {"Local Price",-15} {"Next Maint.",-13} {"Status",-12}");
+                txt.AppendLine(new string('-', 135));
                 foreach (var a in assets)
                 {
                     string status = GetLifecycleStatus(a.PurchaseDate, out _);
                     string localPriceStr = $"{a.LocalPrice:N2} {a.CurrencyCode}";
-                    txt.AppendLine($"{a.Id,-4} {a.AssetCategory,-15} {a.AssetType,-13} {a.Brand,-10} {a.Model,-18} {a.Employee?.FullName ?? "-",-18} {a.Office?.Name ?? "-",-18} {localPriceStr,-15} {status,-12}");
+                    string nextMaintStr = a.NextMaintenanceDate?.ToString("yyyy-MM-dd") ?? "-";
+                    txt.AppendLine($"{a.Id,-4} {a.AssetType,-13} {a.Brand,-10} {a.Model,-18} {a.Employee?.FullName ?? "-",-18} {a.Office?.Name ?? "-",-18} {localPriceStr,-15} {nextMaintStr,-13} {status,-12}");
                 }
                 await File.WriteAllTextAsync(fullPath, txt.ToString(), Encoding.UTF8);
                 break;
         }
-
         return fullPath;
     }
 }

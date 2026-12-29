@@ -1,0 +1,11 @@
+﻿=== SMART ASSET TRACKING REPORT ===
+Generated: 2026-12-29 04:01
+---------------------------------------------------------------------------------------------------------------------------------------
+ID   Type          Brand      Model              Employee           Office             Local Price     Next Maint.   Status      
+---------------------------------------------------------------------------------------------------------------------------------------
+1    Laptop        Apple      MacBook Pro 16     Anna Lindqvist     Stockholm Office   23 100,00 SEK   2027-01-10    YELLOW (<3m)
+2    Laptop        Lenovo     ThinkPad X1 Carbon Erik Svensson      Berlin Office      1 702,00 EUR    2027-02-01    RED (<6m)   
+3    Desktop       Dell       OptiPlex 7010      Michael Brown      New York Office    1 300,00 USD    2027-05-15    NORMAL      
+4    Mobile Phone  Samsung    Galaxy S24         Mehmet Yilmaz      Istanbul Office    33 250,00 TRY   2026-12-20    YELLOW (<3m)
+5    Mobile Phone  Apple      iPhone 15 Pro      Sofia Berg         Stockholm Office   12 589,50 SEK   2027-09-10    NORMAL      
+6    Tablet        Apple      iPad Air M2        Anna Lindqvist     Stockholm Office   8 389,50 SEK    2027-11-05    NORMAL      
